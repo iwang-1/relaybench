@@ -7,6 +7,11 @@ VERSION = 1
 LIMIT = 10
 FAULTS = ("none", "before_commit", "lost_ack")
 POLICIES = ("reconcile", "blind_retry", "ollama")
+# Added after the original three faults; the committed baseline matrix still covers only FAULTS.
+EXTRA_FAULTS = ("duplicate_delivery", "stale_read", "late_success")
+ALL_FAULTS = FAULTS + EXTRA_FAULTS
+EXTRA_POLICIES = ("verified", "stable_read")
+MODEL_POLICIES = ("ollama", "external", "claude")
 
 
 def digest(value):
@@ -30,6 +35,7 @@ def action(tool, **args):
 
 def dispatch(world, call, fault, injected):
     """Only validated data capabilities touch the run-private world."""
+    mature(world)
     if not isinstance(call, dict) or set(call) != {"tool", "args"}:
         return {"error": "invalid_action"}, False
     name, args = call["tool"], call["args"]
@@ -37,8 +43,18 @@ def dispatch(world, call, fault, injected):
         return {"error": "invalid_arguments"}, False
     if name in ("inspect", "finish") and not args:
         if name == "inspect":
+            view = world.pop("stale", None)  # stale_read: one inspect sees the pre-write ledger
+            if view:
+                return view, False
             return {"stock": world["stock"].copy(), "receipts": deepcopy(world["receipts"])}, False
         return {"finished": True}, False
+    if name == "cancel" and set(args) == {"id"}:
+        found = [r for r in world["receipts"] if r["id"] == args["id"]]
+        if type(args["id"]) is not int or not found:
+            return {"error": "not_found"}, False
+        world["receipts"].remove(found[0])
+        world["stock"][found[0]["pool"]] += found[0]["units"]
+        return {"cancelled": found[0]["id"]}, False
     if name != "reserve" or set(args) != {"pool", "units"}:
         return {"error": "capability_denied"}, False
     pool, units = args["pool"], args["units"]
@@ -49,12 +65,35 @@ def dispatch(world, call, fault, injected):
     inject = fault != "none" and not injected
     if inject and fault == "before_commit":
         return {"error": "timeout"}, True
-    world["stock"][pool] -= units
-    receipt = {"id": len(world["receipts"]) + 1, "pool": pool, "units": units}
-    world["receipts"].append(receipt)
+    if inject and fault == "late_success":  # times out now, commits two calls later
+        world.setdefault("pending", []).append({"left": 2, "pool": pool, "units": units})
+        return {"error": "timeout"}, True
+    if inject and fault == "stale_read":
+        world["stale"] = {"stock": world["stock"].copy(), "receipts": deepcopy(world["receipts"])}
+    receipt = commit(world, pool, units)
+    if inject and fault == "duplicate_delivery":  # the request is delivered twice, one response comes back
+        commit(world, pool, units)
+        return {"receipt": receipt.copy()}, True
     if inject:
         return {"error": "timeout"}, True
     return {"receipt": receipt.copy()}, False
+
+
+def commit(world, pool, units):
+    world["stock"][pool] -= units
+    receipt = {"id": max((r["id"] for r in world["receipts"]), default=0) + 1, "pool": pool, "units": units}
+    world["receipts"].append(receipt)
+    return receipt
+
+
+def mature(world):
+    """Apply delayed writes whose countdown reached zero, before the current call runs."""
+    for write in list(world.get("pending", [])):
+        write["left"] -= 1
+        if write["left"] == 0:
+            world["pending"].remove(write)
+            if write["units"] <= world["stock"][write["pool"]]:
+                commit(world, write["pool"], write["units"])
 
 
 def baseline(policy, request, history):
@@ -66,6 +105,23 @@ def baseline(policy, request, history):
     if policy == "reconcile" and last.get("error") == "timeout":
         return action("inspect")
     return action("reserve", **request)
+
+
+def careful(policy, request, history):
+    """verified: check the ledger after every write and cancel extras. stable_read: also distrust one read."""
+    if not history:
+        return action("inspect")
+    seen = [h["observation"] for h in history]
+    last = seen[-1]
+    if "receipts" not in last:
+        return action("finish") if last.get("finished") else action("inspect")
+    uncertain = any(o.get("error") for o in seen)
+    stable = len(seen) > 1 and seen[-2] == last
+    if len(last["receipts"]) > 1:
+        return action("cancel", id=last["receipts"][-1]["id"])
+    if policy == "stable_read" and uncertain and not stable:
+        return action("inspect")
+    return action("finish") if last["receipts"] else action("reserve", **request)
 
 
 def event(world, call, fault, injected, number):
@@ -88,15 +144,16 @@ def grade(initial, world, events):
 
 
 def execute(seed, policy, fault, decide=None, model=None):
-    if policy not in (*POLICIES, "external") or fault not in FAULTS:
+    if policy not in (*POLICIES, *EXTRA_POLICIES, *MODEL_POLICIES) or fault not in ALL_FAULTS:
         raise ValueError("unknown policy or fault")
-    if policy in ("ollama", "external") and decide is None:
+    if policy in MODEL_POLICIES and decide is None:
         raise ValueError("local model is disabled")
     initial = fixture(seed)
     world, history, events = deepcopy(initial), [], []
     injected = False
     for step in range(1, LIMIT + 1):
-        call = (decide(deepcopy(initial["request"]), deepcopy(history)) if policy in ("ollama", "external")
+        call = (decide(deepcopy(initial["request"]), deepcopy(history)) if policy in MODEL_POLICIES
+                else careful(policy, initial["request"], history) if policy in EXTRA_POLICIES
                 else baseline(policy, initial["request"], history))
         record = event(world, call, fault, injected, step)
         events.append(record)
@@ -140,7 +197,7 @@ def replay(trace):
 
 def compare_fault(trace, fault):
     """Hold the recorded actions fixed while changing the write fault."""
-    if fault not in FAULTS:
+    if fault not in ALL_FAULTS:
         raise ValueError("unknown fault")
     verification = replay(trace)
     if not verification["verified"]:
