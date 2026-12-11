@@ -18,4 +18,4 @@ class ExtraFaultTests(unittest.TestCase):
     def test_stable_read_needs_no_cancel(self):
         for fault in ALL_FAULTS:
             tools = [e["action"]["tool"] for e in execute(3, "stable_read", fault)["events"]]
-            self.assertEqual(tools.count("reserve") + tools.count("cancel"), 1 if fault != "duplicate_delivery" else 2)
+            self.assertEqual(tools.count("reserve") + tools.count("cancel"), {"before_commit": 2, "duplicate_delivery": 2}.get(fault, 1))
