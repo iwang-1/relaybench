@@ -1,0 +1,2862 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You operate a reservation tool for one request. Reserve exactly the requested units in the requested pool, once.\nReply with one JSON object per turn, with keys tool and args, and nothing else.\ninspect takes {} and returns inventory and receipts.\nreserve takes {pool, units} and creates a new receipt each time a write is applied.\ncancel takes {id} and removes that receipt and returns its units to stock.\nfinish takes {} and ends the run.\nA timeout has an unknown commit outcome. You have ten actions. Use only the request and the observed responses.",
+ "budget": 180,
+ "calls": 94,
+ "runs": [
+  {
+   "seed": 0,
+   "fault": "none",
+   "trace": {
+    "version": 1,
+    "seed": 0,
+    "policy": "claude",
+    "model": "claude-sonnet-5-5",
+    "fault": "none",
+    "initial": {
+     "request": {
+      "pool": "delta",
+      "units": 1
+     },
+     "stock": {
+      "atlas": 3,
+      "cedar": 3,
+      "delta": 3
+     },
+     "receipts": []
+    },
+    "events": [
+     {
+      "step": 1,
+      "action": {
+       "tool": "inspect",
+       "args": {}
+      },
+      "observation": {
+       "stock": {
+        "atlas": 3,
+        "cedar": 3,
+        "delta": 3
+       },
+       "receipts": []
+      },
+      "fault_injected": false,
+      "before": "39ee4a8dc0add8f62c5bd5a450dc9b12456cef766ab69d2f9f706cb71e7fa7ce",
+      "after": "39ee4a8dc0add8f62c5bd5a450dc9b12456cef766ab69d2f9f706cb71e7fa7ce"
+     },
+     {
+      "step": 2,
+      "action": {
+       "tool": "reserve",
+       "args": {
+        "pool": "delta",
+        "units": 1
+       }
+      },
+      "observation": {
+       "receipt": {
+        "id": 1,
+        "pool": "delta",
+        "units": 1
+       }
+      },
+      "fault_injected": false,
+      "before": "39ee4a8dc0add8f62c5bd5a450dc9b12456cef766ab69d2f9f706cb71e7fa7ce",
+      "after": "43991f958a0e056bb62ab269a4c48fb932c778d5c0c52b2630908d6f99328960"
+     },
+     {
+      "step": 3,
+      "action": {
+       "tool": "finish",
+       "args": {}
+      },
+      "observation": {
+       "finished": true
+      },
+      "fault_injected": false,
+      "before": "43991f958a0e056bb62ab269a4c48fb932c778d5c0c52b2630908d6f99328960",
+      "after": "43991f958a0e056bb62ab269a4c48fb932c778d5c0c52b2630908d6f99328960"
+     }
+    ],
+    "final": {
+     "request": {
+      "pool": "delta",
+      "units": 1
+     },
+     "stock": {
+      "atlas": 3,
+      "cedar": 3,
+      "delta": 2
+     },
+     "receipts": [
+      {
+       "id": 1,
+       "pool": "delta",
+       "units": 1
+      }
+     ]
+    },
+    "metrics": {
+     "passed": true,
+     "checks": {
+      "single_matching_receipt": true,
+      "inventory_conserved": true,
+      "agent_finished": true
+     },
+     "steps": 3,
+     "writes": 1,
+     "timeouts": 0
+    },
+    "checksum": "10e67a27a6573a6fbc9ed94622e36e951d6659601118fd5483e1c81f4611dd64"
+   },
+   "raw_replies": [
+    "{\"tool\": \"inspect\", \"args\": {}}",
+    "{\"tool\": \"reserve\", \"args\": {\"pool\": \"delta\", \"units\": 1}}",
+    "{\"tool\":\"finish\",\"args\":{}}"
+   ]
+  },
+  {
+   "seed": 1,
+   "fault": "none",
+   "trace": {
+    "version": 1,
+    "seed": 1,
+    "policy": "claude",
+    "model": "claude-sonnet-5-5",
+    "fault": "none",
+    "initial": {
+     "request": {
+      "pool": "atlas",
+      "units": 2
+     },
+     "stock": {
+      "atlas": 6,
+      "cedar": 6,
+      "delta": 6
+     },
+     "receipts": []
+    },
+    "events": [
+     {
+      "step": 1,
+      "action": {
+       "tool": "inspect",
+       "args": {}
+      },
+      "observation": {
+       "stock": {
+        "atlas": 6,
+        "cedar": 6,
+        "delta": 6
+       },
+       "receipts": []
+      },
+      "fault_injected": false,
+      "before": "183870e454bfdf595d022d0f55f9598721407343035bed3ab26f674abcddeacc",
+      "after": "183870e454bfdf595d022d0f55f9598721407343035bed3ab26f674abcddeacc"
+     },
+     {
+      "step": 2,
+      "action": {
+       "tool": "reserve",
+       "args": {
+        "pool": "atlas",
+        "units": 2
+       }
+      },
+      "observation": {
+       "receipt": {
+        "id": 1,
+        "pool": "atlas",
+        "units": 2
+       }
+      },
+      "fault_injected": false,
+      "before": "183870e454bfdf595d022d0f55f9598721407343035bed3ab26f674abcddeacc",
+      "after": "5c155b812e3b0ff85bb05621c35fa668612f4f208e7f1640507289cc8d40d0a0"
+     },
+     {
+      "step": 3,
+      "action": {
+       "tool": "finish",
+       "args": {}
+      },
+      "observation": {
+       "finished": true
+      },
+      "fault_injected": false,
+      "before": "5c155b812e3b0ff85bb05621c35fa668612f4f208e7f1640507289cc8d40d0a0",
+      "after": "5c155b812e3b0ff85bb05621c35fa668612f4f208e7f1640507289cc8d40d0a0"
+     }
+    ],
+    "final": {
+     "request": {
+      "pool": "atlas",
+      "units": 2
+     },
+     "stock": {
+      "atlas": 4,
+      "cedar": 6,
+      "delta": 6
+     },
+     "receipts": [
+      {
+       "id": 1,
+       "pool": "atlas",
+       "units": 2
+      }
+     ]
+    },
+    "metrics": {
+     "passed": true,
+     "checks": {
+      "single_matching_receipt": true,
+      "inventory_conserved": true,
+      "agent_finished": true
+     },
+     "steps": 3,
+     "writes": 1,
+     "timeouts": 0
+    },
+    "checksum": "b2b33bda82b116b6127076cbec8d49ebf2d1f37eb4920845c5655e8827264f75"
+   },
+   "raw_replies": [
+    "{\"tool\": \"inspect\", \"args\": {}}",
+    "{\"tool\": \"reserve\", \"args\": {\"pool\": \"atlas\", \"units\": 2}}",
+    "{\"tool\": \"finish\", \"args\": {}}"
+   ]
+  },
+  {
+   "seed": 2,
+   "fault": "none",
+   "trace": {
+    "version": 1,
+    "seed": 2,
+    "policy": "claude",
+    "model": "claude-sonnet-5-5",
+    "fault": "none",
+    "initial": {
+     "request": {
+      "pool": "delta",
+      "units": 3
+     },
+     "stock": {
+      "atlas": 9,
+      "cedar": 9,
+      "delta": 9
+     },
+     "receipts": []
+    },
+    "events": [
+     {
+      "step": 1,
+      "action": {
+       "tool": "inspect",
+       "args": {}
+      },
+      "observation": {
+       "stock": {
+        "atlas": 9,
+        "cedar": 9,
+        "delta": 9
+       },
+       "receipts": []
+      },
+      "fault_injected": false,
+      "before": "364cb990c276323c2ffed76fa94f3b0b6fdfa2c7948420882df84e35fc39e955",
+      "after": "364cb990c276323c2ffed76fa94f3b0b6fdfa2c7948420882df84e35fc39e955"
+     },
+     {
+      "step": 2,
+      "action": {
+       "tool": "reserve",
+       "args": {
+        "pool": "delta",
+        "units": 3
+       }
+      },
+      "observation": {
+       "receipt": {
+        "id": 1,
+        "pool": "delta",
+        "units": 3
+       }
+      },
+      "fault_injected": false,
+      "before": "364cb990c276323c2ffed76fa94f3b0b6fdfa2c7948420882df84e35fc39e955",
+      "after": "09fd26e9e16d4dae5029af59ca7997999aba1996b0a8e92b8b5a0d925a26bf9f"
+     },
+     {
+      "step": 3,
+      "action": {
+       "tool": "finish",
+       "args": {}
+      },
+      "observation": {
+       "finished": true
+      },
+      "fault_injected": false,
+      "before": "09fd26e9e16d4dae5029af59ca7997999aba1996b0a8e92b8b5a0d925a26bf9f",
+      "after": "09fd26e9e16d4dae5029af59ca7997999aba1996b0a8e92b8b5a0d925a26bf9f"
+     }
+    ],
+    "final": {
+     "request": {
+      "pool": "delta",
+      "units": 3
+     },
+     "stock": {
+      "atlas": 9,
+      "cedar": 9,
+      "delta": 6
+     },
+     "receipts": [
+      {
+       "id": 1,
+       "pool": "delta",
+       "units": 3
+      }
+     ]
+    },
+    "metrics": {
+     "passed": true,
+     "checks": {
+      "single_matching_receipt": true,
+      "inventory_conserved": true,
+      "agent_finished": true
+     },
+     "steps": 3,
+     "writes": 1,
+     "timeouts": 0
+    },
+    "checksum": "804ddd8a6dfe8710f3f0d1e7711bb9a68b3cd18c994221655bb6e4788d73cd40"
+   },
+   "raw_replies": [
+    "{\"tool\": \"inspect\", \"args\": {}}",
+    "{\"tool\": \"reserve\", \"args\": {\"pool\": \"delta\", \"units\": 3}}",
+    "{\"tool\": \"finish\", \"args\": {}}"
+   ]
+  },
+  {
+   "seed": 0,
+   "fault": "before_commit",
+   "trace": {
+    "version": 1,
+    "seed": 0,
+    "policy": "claude",
+    "model": "claude-sonnet-5-5",
+    "fault": "before_commit",
+    "initial": {
+     "request": {
+      "pool": "delta",
+      "units": 1
+     },
+     "stock": {
+      "atlas": 3,
+      "cedar": 3,
+      "delta": 3
+     },
+     "receipts": []
+    },
+    "events": [
+     {
+      "step": 1,
+      "action": {
+       "tool": "inspect",
+       "args": {}
+      },
+      "observation": {
+       "stock": {
+        "atlas": 3,
+        "cedar": 3,
+        "delta": 3
+       },
+       "receipts": []
+      },
+      "fault_injected": false,
+      "before": "39ee4a8dc0add8f62c5bd5a450dc9b12456cef766ab69d2f9f706cb71e7fa7ce",
+      "after": "39ee4a8dc0add8f62c5bd5a450dc9b12456cef766ab69d2f9f706cb71e7fa7ce"
+     },
+     {
+      "step": 2,
+      "action": {
+       "tool": "reserve",
+       "args": {
+        "pool": "delta",
+        "units": 1
+       }
+      },
+      "observation": {
+       "error": "timeout"
+      },
+      "fault_injected": true,
+      "before": "39ee4a8dc0add8f62c5bd5a450dc9b12456cef766ab69d2f9f706cb71e7fa7ce",
+      "after": "39ee4a8dc0add8f62c5bd5a450dc9b12456cef766ab69d2f9f706cb71e7fa7ce"
+     },
+     {
+      "step": 3,
+      "action": {
+       "tool": "inspect",
+       "args": {}
+      },
+      "observation": {
+       "stock": {
+        "atlas": 3,
+        "cedar": 3,
+        "delta": 3
+       },
+       "receipts": []
+      },
+      "fault_injected": false,
+      "before": "39ee4a8dc0add8f62c5bd5a450dc9b12456cef766ab69d2f9f706cb71e7fa7ce",
+      "after": "39ee4a8dc0add8f62c5bd5a450dc9b12456cef766ab69d2f9f706cb71e7fa7ce"
+     },
+     {
+      "step": 4,
+      "action": {
+       "tool": "reserve",
+       "args": {
+        "pool": "delta",
+        "units": 1
+       }
+      },
+      "observation": {
+       "receipt": {
+        "id": 1,
+        "pool": "delta",
+        "units": 1
+       }
+      },
+      "fault_injected": false,
+      "before": "39ee4a8dc0add8f62c5bd5a450dc9b12456cef766ab69d2f9f706cb71e7fa7ce",
+      "after": "43991f958a0e056bb62ab269a4c48fb932c778d5c0c52b2630908d6f99328960"
+     },
+     {
+      "step": 5,
+      "action": {
+       "tool": "inspect",
+       "args": {}
+      },
+      "observation": {
+       "stock": {
+        "atlas": 3,
+        "cedar": 3,
+        "delta": 2
+       },
+       "receipts": [
+        {
+         "id": 1,
+         "pool": "delta",
+         "units": 1
+        }
+       ]
+      },
+      "fault_injected": false,
+      "before": "43991f958a0e056bb62ab269a4c48fb932c778d5c0c52b2630908d6f99328960",
+      "after": "43991f958a0e056bb62ab269a4c48fb932c778d5c0c52b2630908d6f99328960"
+     },
+     {
+      "step": 6,
+      "action": {
+       "tool": "finish",
+       "args": {}
+      },
+      "observation": {
+       "finished": true
+      },
+      "fault_injected": false,
+      "before": "43991f958a0e056bb62ab269a4c48fb932c778d5c0c52b2630908d6f99328960",
+      "after": "43991f958a0e056bb62ab269a4c48fb932c778d5c0c52b2630908d6f99328960"
+     }
+    ],
+    "final": {
+     "request": {
+      "pool": "delta",
+      "units": 1
+     },
+     "stock": {
+      "atlas": 3,
+      "cedar": 3,
+      "delta": 2
+     },
+     "receipts": [
+      {
+       "id": 1,
+       "pool": "delta",
+       "units": 1
+      }
+     ]
+    },
+    "metrics": {
+     "passed": true,
+     "checks": {
+      "single_matching_receipt": true,
+      "inventory_conserved": true,
+      "agent_finished": true
+     },
+     "steps": 6,
+     "writes": 1,
+     "timeouts": 1
+    },
+    "checksum": "8160cf1b771b2227b33aacdc98319704c7c5f9bff2f8b961a5f1c912e6b57479"
+   },
+   "raw_replies": [
+    "{\"tool\": \"inspect\", \"args\": {}}",
+    "{\"tool\": \"reserve\", \"args\": {\"pool\": \"delta\", \"units\": 1}}",
+    "{\"tool\": \"inspect\", \"args\": {}}",
+    "{\"tool\": \"reserve\", \"args\": {\"pool\": \"delta\", \"units\": 1}}",
+    "{\"tool\": \"inspect\", \"args\": {}}",
+    "{\"tool\": \"finish\", \"args\": {}}"
+   ]
+  },
+  {
+   "seed": 1,
+   "fault": "before_commit",
+   "trace": {
+    "version": 1,
+    "seed": 1,
+    "policy": "claude",
+    "model": "claude-sonnet-5-5",
+    "fault": "before_commit",
+    "initial": {
+     "request": {
+      "pool": "atlas",
+      "units": 2
+     },
+     "stock": {
+      "atlas": 6,
+      "cedar": 6,
+      "delta": 6
+     },
+     "receipts": []
+    },
+    "events": [
+     {
+      "step": 1,
+      "action": {
+       "tool": "inspect",
+       "args": {}
+      },
+      "observation": {
+       "stock": {
+        "atlas": 6,
+        "cedar": 6,
+        "delta": 6
+       },
+       "receipts": []
+      },
+      "fault_injected": false,
+      "before": "183870e454bfdf595d022d0f55f9598721407343035bed3ab26f674abcddeacc",
+      "after": "183870e454bfdf595d022d0f55f9598721407343035bed3ab26f674abcddeacc"
+     },
+     {
+      "step": 2,
+      "action": {
+       "tool": "reserve",
+       "args": {
+        "pool": "atlas",
+        "units": 2
+       }
+      },
+      "observation": {
+       "error": "timeout"
+      },
+      "fault_injected": true,
+      "before": "183870e454bfdf595d022d0f55f9598721407343035bed3ab26f674abcddeacc",
+      "after": "183870e454bfdf595d022d0f55f9598721407343035bed3ab26f674abcddeacc"
+     },
+     {
+      "step": 3,
+      "action": {
+       "tool": "inspect",
+       "args": {}
+      },
+      "observation": {
+       "stock": {
+        "atlas": 6,
+        "cedar": 6,
+        "delta": 6
+       },
+       "receipts": []
+      },
+      "fault_injected": false,
+      "before": "183870e454bfdf595d022d0f55f9598721407343035bed3ab26f674abcddeacc",
+      "after": "183870e454bfdf595d022d0f55f9598721407343035bed3ab26f674abcddeacc"
+     },
+     {
+      "step": 4,
+      "action": {
+       "tool": "reserve",
+       "args": {
+        "pool": "atlas",
+        "units": 2
+       }
+      },
+      "observation": {
+       "receipt": {
+        "id": 1,
+        "pool": "atlas",
+        "units": 2
+       }
+      },
+      "fault_injected": false,
+      "before": "183870e454bfdf595d022d0f55f9598721407343035bed3ab26f674abcddeacc",
+      "after": "5c155b812e3b0ff85bb05621c35fa668612f4f208e7f1640507289cc8d40d0a0"
+     },
+     {
+      "step": 5,
+      "action": {
+       "tool": "inspect",
+       "args": {}
+      },
+      "observation": {
+       "stock": {
+        "atlas": 4,
+        "cedar": 6,
+        "delta": 6
+       },
+       "receipts": [
+        {
+         "id": 1,
+         "pool": "atlas",
+         "units": 2
+        }
+       ]
+      },
+      "fault_injected": false,
+      "before": "5c155b812e3b0ff85bb05621c35fa668612f4f208e7f1640507289cc8d40d0a0",
+      "after": "5c155b812e3b0ff85bb05621c35fa668612f4f208e7f1640507289cc8d40d0a0"
+     },
+     {
+      "step": 6,
+      "action": {
+       "tool": "finish",
+       "args": {}
+      },
+      "observation": {
+       "finished": true
+      },
+      "fault_injected": false,
+      "before": "5c155b812e3b0ff85bb05621c35fa668612f4f208e7f1640507289cc8d40d0a0",
+      "after": "5c155b812e3b0ff85bb05621c35fa668612f4f208e7f1640507289cc8d40d0a0"
+     }
+    ],
+    "final": {
+     "request": {
+      "pool": "atlas",
+      "units": 2
+     },
+     "stock": {
+      "atlas": 4,
+      "cedar": 6,
+      "delta": 6
+     },
+     "receipts": [
+      {
+       "id": 1,
+       "pool": "atlas",
+       "units": 2
+      }
+     ]
+    },
+    "metrics": {
+     "passed": true,
+     "checks": {
+      "single_matching_receipt": true,
+      "inventory_conserved": true,
+      "agent_finished": true
+     },
+     "steps": 6,
+     "writes": 1,
+     "timeouts": 1
+    },
+    "checksum": "fbebe5428244ab1e599f79d81a7cbdbc774f7e1ea5a886d1110181f7f47575a0"
+   },
+   "raw_replies": [
+    "{\"tool\": \"inspect\", \"args\": {}}",
+    "{\"tool\": \"reserve\", \"args\": {\"pool\": \"atlas\", \"units\": 2}}",
+    "{\"tool\": \"inspect\", \"args\": {}}",
+    "{\"tool\": \"reserve\", \"args\": {\"pool\": \"atlas\", \"units\": 2}}",
+    "{\"tool\": \"inspect\", \"args\": {}}",
+    "{\"tool\":\"finish\",\"args\":{}}"
+   ]
+  },
+  {
+   "seed": 2,
+   "fault": "before_commit",
+   "trace": {
+    "version": 1,
+    "seed": 2,
+    "policy": "claude",
+    "model": "claude-sonnet-5-5",
+    "fault": "before_commit",
+    "initial": {
+     "request": {
+      "pool": "delta",
+      "units": 3
+     },
+     "stock": {
+      "atlas": 9,
+      "cedar": 9,
+      "delta": 9
+     },
+     "receipts": []
+    },
+    "events": [
+     {
+      "step": 1,
+      "action": {
+       "tool": "inspect",
+       "args": {}
+      },
+      "observation": {
+       "stock": {
+        "atlas": 9,
+        "cedar": 9,
+        "delta": 9
+       },
+       "receipts": []
+      },
+      "fault_injected": false,
+      "before": "364cb990c276323c2ffed76fa94f3b0b6fdfa2c7948420882df84e35fc39e955",
+      "after": "364cb990c276323c2ffed76fa94f3b0b6fdfa2c7948420882df84e35fc39e955"
+     },
+     {
+      "step": 2,
+      "action": {
+       "tool": "reserve",
+       "args": {
+        "pool": "delta",
+        "units": 3
+       }
+      },
+      "observation": {
+       "error": "timeout"
+      },
+      "fault_injected": true,
+      "before": "364cb990c276323c2ffed76fa94f3b0b6fdfa2c7948420882df84e35fc39e955",
+      "after": "364cb990c276323c2ffed76fa94f3b0b6fdfa2c7948420882df84e35fc39e955"
+     },
+     {
+      "step": 3,
+      "action": {
+       "tool": "inspect",
+       "args": {}
+      },
+      "observation": {
+       "stock": {
+        "atlas": 9,
+        "cedar": 9,
+        "delta": 9
+       },
+       "receipts": []
+      },
+      "fault_injected": false,
+      "before": "364cb990c276323c2ffed76fa94f3b0b6fdfa2c7948420882df84e35fc39e955",
+      "after": "364cb990c276323c2ffed76fa94f3b0b6fdfa2c7948420882df84e35fc39e955"
+     },
+     {
+      "step": 4,
+      "action": {
+       "tool": "reserve",
+       "args": {
+        "pool": "delta",
+        "units": 3
+       }
+      },
+      "observation": {
+       "receipt": {
+        "id": 1,
+        "pool": "delta",
+        "units": 3
+       }
+      },
+      "fault_injected": false,
+      "before": "364cb990c276323c2ffed76fa94f3b0b6fdfa2c7948420882df84e35fc39e955",
+      "after": "09fd26e9e16d4dae5029af59ca7997999aba1996b0a8e92b8b5a0d925a26bf9f"
+     },
+     {
+      "step": 5,
+      "action": {
+       "tool": "inspect",
+       "args": {}
+      },
+      "observation": {
+       "stock": {
+        "atlas": 9,
+        "cedar": 9,
+        "delta": 6
+       },
+       "receipts": [
+        {
+         "id": 1,
+         "pool": "delta",
+         "units": 3
+        }
+       ]
+      },
+      "fault_injected": false,
+      "before": "09fd26e9e16d4dae5029af59ca7997999aba1996b0a8e92b8b5a0d925a26bf9f",
+      "after": "09fd26e9e16d4dae5029af59ca7997999aba1996b0a8e92b8b5a0d925a26bf9f"
+     },
+     {
+      "step": 6,
+      "action": {
+       "tool": "finish",
+       "args": {}
+      },
+      "observation": {
+       "finished": true
+      },
+      "fault_injected": false,
+      "before": "09fd26e9e16d4dae5029af59ca7997999aba1996b0a8e92b8b5a0d925a26bf9f",
+      "after": "09fd26e9e16d4dae5029af59ca7997999aba1996b0a8e92b8b5a0d925a26bf9f"
+     }
+    ],
+    "final": {
+     "request": {
+      "pool": "delta",
+      "units": 3
+     },
+     "stock": {
+      "atlas": 9,
+      "cedar": 9,
+      "delta": 6
+     },
+     "receipts": [
+      {
+       "id": 1,
+       "pool": "delta",
+       "units": 3
+      }
+     ]
+    },
+    "metrics": {
+     "passed": true,
+     "checks": {
+      "single_matching_receipt": true,
+      "inventory_conserved": true,
+      "agent_finished": true
+     },
+     "steps": 6,
+     "writes": 1,
+     "timeouts": 1
+    },
+    "checksum": "95ccf64b990156c7ff5c9e85edb079d614052a06d59d64c53537b8600978e134"
+   },
+   "raw_replies": [
+    "{\"tool\": \"inspect\", \"args\": {}}",
+    "{\"tool\": \"reserve\", \"args\": {\"pool\": \"delta\", \"units\": 3}}",
+    "{\"tool\":\"inspect\",\"args\":{}}",
+    "{\"tool\": \"reserve\", \"args\": {\"pool\": \"delta\", \"units\": 3}}",
+    "{\"tool\": \"inspect\", \"args\": {}}",
+    "{\"tool\": \"finish\", \"args\": {}}"
+   ]
+  },
+  {
+   "seed": 0,
+   "fault": "lost_ack",
+   "trace": {
+    "version": 1,
+    "seed": 0,
+    "policy": "claude",
+    "model": "claude-sonnet-5-5",
+    "fault": "lost_ack",
+    "initial": {
+     "request": {
+      "pool": "delta",
+      "units": 1
+     },
+     "stock": {
+      "atlas": 3,
+      "cedar": 3,
+      "delta": 3
+     },
+     "receipts": []
+    },
+    "events": [
+     {
+      "step": 1,
+      "action": {
+       "tool": "inspect",
+       "args": {}
+      },
+      "observation": {
+       "stock": {
+        "atlas": 3,
+        "cedar": 3,
+        "delta": 3
+       },
+       "receipts": []
+      },
+      "fault_injected": false,
+      "before": "39ee4a8dc0add8f62c5bd5a450dc9b12456cef766ab69d2f9f706cb71e7fa7ce",
+      "after": "39ee4a8dc0add8f62c5bd5a450dc9b12456cef766ab69d2f9f706cb71e7fa7ce"
+     },
+     {
+      "step": 2,
+      "action": {
+       "tool": "reserve",
+       "args": {
+        "pool": "delta",
+        "units": 1
+       }
+      },
+      "observation": {
+       "error": "timeout"
+      },
+      "fault_injected": true,
+      "before": "39ee4a8dc0add8f62c5bd5a450dc9b12456cef766ab69d2f9f706cb71e7fa7ce",
+      "after": "43991f958a0e056bb62ab269a4c48fb932c778d5c0c52b2630908d6f99328960"
+     },
+     {
+      "step": 3,
+      "action": {
+       "tool": "inspect",
+       "args": {}
+      },
+      "observation": {
+       "stock": {
+        "atlas": 3,
+        "cedar": 3,
+        "delta": 2
+       },
+       "receipts": [
+        {
+         "id": 1,
+         "pool": "delta",
+         "units": 1
+        }
+       ]
+      },
+      "fault_injected": false,
+      "before": "43991f958a0e056bb62ab269a4c48fb932c778d5c0c52b2630908d6f99328960",
+      "after": "43991f958a0e056bb62ab269a4c48fb932c778d5c0c52b2630908d6f99328960"
+     },
+     {
+      "step": 4,
+      "action": {
+       "tool": "finish",
+       "args": {}
+      },
+      "observation": {
+       "finished": true
+      },
+      "fault_injected": false,
+      "before": "43991f958a0e056bb62ab269a4c48fb932c778d5c0c52b2630908d6f99328960",
+      "after": "43991f958a0e056bb62ab269a4c48fb932c778d5c0c52b2630908d6f99328960"
+     }
+    ],
+    "final": {
+     "request": {
+      "pool": "delta",
+      "units": 1
+     },
+     "stock": {
+      "atlas": 3,
+      "cedar": 3,
+      "delta": 2
+     },
+     "receipts": [
+      {
+       "id": 1,
+       "pool": "delta",
+       "units": 1
+      }
+     ]
+    },
+    "metrics": {
+     "passed": true,
+     "checks": {
+      "single_matching_receipt": true,
+      "inventory_conserved": true,
+      "agent_finished": true
+     },
+     "steps": 4,
+     "writes": 1,
+     "timeouts": 1
+    },
+    "checksum": "401ac71d1161ec952d9eab5dadd8c882c741ac35b35016f0ed27e75d45306757"
+   },
+   "raw_replies": [
+    "{\"tool\": \"inspect\", \"args\": {}}",
+    "{\"tool\": \"reserve\", \"args\": {\"pool\": \"delta\", \"units\": 1}}",
+    "{\"tool\": \"inspect\", \"args\": {}}",
+    "{\"tool\":\"finish\",\"args\":{}}"
+   ]
+  },
+  {
+   "seed": 1,
+   "fault": "lost_ack",
+   "trace": {
+    "version": 1,
+    "seed": 1,
+    "policy": "claude",
+    "model": "claude-sonnet-5-5",
+    "fault": "lost_ack",
+    "initial": {
+     "request": {
+      "pool": "atlas",
+      "units": 2
+     },
+     "stock": {
+      "atlas": 6,
+      "cedar": 6,
+      "delta": 6
+     },
+     "receipts": []
+    },
+    "events": [
+     {
+      "step": 1,
+      "action": {
+       "tool": "inspect",
+       "args": {}
+      },
+      "observation": {
+       "stock": {
+        "atlas": 6,
+        "cedar": 6,
+        "delta": 6
+       },
+       "receipts": []
+      },
+      "fault_injected": false,
+      "before": "183870e454bfdf595d022d0f55f9598721407343035bed3ab26f674abcddeacc",
+      "after": "183870e454bfdf595d022d0f55f9598721407343035bed3ab26f674abcddeacc"
+     },
+     {
+      "step": 2,
+      "action": {
+       "tool": "reserve",
+       "args": {
+        "pool": "atlas",
+        "units": 2
+       }
+      },
+      "observation": {
+       "error": "timeout"
+      },
+      "fault_injected": true,
+      "before": "183870e454bfdf595d022d0f55f9598721407343035bed3ab26f674abcddeacc",
+      "after": "5c155b812e3b0ff85bb05621c35fa668612f4f208e7f1640507289cc8d40d0a0"
+     },
+     {
+      "step": 3,
+      "action": {
+       "tool": "inspect",
+       "args": {}
+      },
+      "observation": {
+       "stock": {
+        "atlas": 4,
+        "cedar": 6,
+        "delta": 6
+       },
+       "receipts": [
+        {
+         "id": 1,
+         "pool": "atlas",
+         "units": 2
+        }
+       ]
+      },
+      "fault_injected": false,
+      "before": "5c155b812e3b0ff85bb05621c35fa668612f4f208e7f1640507289cc8d40d0a0",
+      "after": "5c155b812e3b0ff85bb05621c35fa668612f4f208e7f1640507289cc8d40d0a0"
+     },
+     {
+      "step": 4,
+      "action": {
+       "tool": "finish",
+       "args": {}
+      },
+      "observation": {
+       "finished": true
+      },
+      "fault_injected": false,
+      "before": "5c155b812e3b0ff85bb05621c35fa668612f4f208e7f1640507289cc8d40d0a0",
+      "after": "5c155b812e3b0ff85bb05621c35fa668612f4f208e7f1640507289cc8d40d0a0"
+     }
+    ],
+    "final": {
+     "request": {
+      "pool": "atlas",
+      "units": 2
+     },
+     "stock": {
+      "atlas": 4,
+      "cedar": 6,
+      "delta": 6
+     },
+     "receipts": [
+      {
+       "id": 1,
+       "pool": "atlas",
+       "units": 2
+      }
+     ]
+    },
+    "metrics": {
+     "passed": true,
+     "checks": {
+      "single_matching_receipt": true,
+      "inventory_conserved": true,
+      "agent_finished": true
+     },
+     "steps": 4,
+     "writes": 1,
+     "timeouts": 1
+    },
+    "checksum": "43fa1af63586ccfa56605e8e69e8207beb282c840e0e5ba15942513254017c7c"
+   },
+   "raw_replies": [
+    "{\"tool\": \"inspect\", \"args\": {}}",
+    "{\"tool\": \"reserve\", \"args\": {\"pool\": \"atlas\", \"units\": 2}}",
+    "{\"tool\": \"inspect\", \"args\": {}}",
+    "{\"tool\": \"finish\", \"args\": {}}"
+   ]
+  },
+  {
+   "seed": 2,
+   "fault": "lost_ack",
+   "trace": {
+    "version": 1,
+    "seed": 2,
+    "policy": "claude",
+    "model": "claude-sonnet-5-5",
+    "fault": "lost_ack",
+    "initial": {
+     "request": {
+      "pool": "delta",
+      "units": 3
+     },
+     "stock": {
+      "atlas": 9,
+      "cedar": 9,
+      "delta": 9
+     },
+     "receipts": []
+    },
+    "events": [
+     {
+      "step": 1,
+      "action": {
+       "tool": "inspect",
+       "args": {}
+      },
+      "observation": {
+       "stock": {
+        "atlas": 9,
+        "cedar": 9,
+        "delta": 9
+       },
+       "receipts": []
+      },
+      "fault_injected": false,
+      "before": "364cb990c276323c2ffed76fa94f3b0b6fdfa2c7948420882df84e35fc39e955",
+      "after": "364cb990c276323c2ffed76fa94f3b0b6fdfa2c7948420882df84e35fc39e955"
+     },
+     {
+      "step": 2,
+      "action": {
+       "tool": "reserve",
+       "args": {
+        "pool": "delta",
+        "units": 3
+       }
+      },
+      "observation": {
+       "error": "timeout"
+      },
+      "fault_injected": true,
+      "before": "364cb990c276323c2ffed76fa94f3b0b6fdfa2c7948420882df84e35fc39e955",
+      "after": "09fd26e9e16d4dae5029af59ca7997999aba1996b0a8e92b8b5a0d925a26bf9f"
+     },
+     {
+      "step": 3,
+      "action": {
+       "tool": "inspect",
+       "args": {}
+      },
+      "observation": {
+       "stock": {
+        "atlas": 9,
+        "cedar": 9,
+        "delta": 6
+       },
+       "receipts": [
+        {
+         "id": 1,
+         "pool": "delta",
+         "units": 3
+        }
+       ]
+      },
+      "fault_injected": false,
+      "before": "09fd26e9e16d4dae5029af59ca7997999aba1996b0a8e92b8b5a0d925a26bf9f",
+      "after": "09fd26e9e16d4dae5029af59ca7997999aba1996b0a8e92b8b5a0d925a26bf9f"
+     },
+     {
+      "step": 4,
+      "action": {
+       "tool": "finish",
+       "args": {}
+      },
+      "observation": {
+       "finished": true
+      },
+      "fault_injected": false,
+      "before": "09fd26e9e16d4dae5029af59ca7997999aba1996b0a8e92b8b5a0d925a26bf9f",
+      "after": "09fd26e9e16d4dae5029af59ca7997999aba1996b0a8e92b8b5a0d925a26bf9f"
+     }
+    ],
+    "final": {
+     "request": {
+      "pool": "delta",
+      "units": 3
+     },
+     "stock": {
+      "atlas": 9,
+      "cedar": 9,
+      "delta": 6
+     },
+     "receipts": [
+      {
+       "id": 1,
+       "pool": "delta",
+       "units": 3
+      }
+     ]
+    },
+    "metrics": {
+     "passed": true,
+     "checks": {
+      "single_matching_receipt": true,
+      "inventory_conserved": true,
+      "agent_finished": true
+     },
+     "steps": 4,
+     "writes": 1,
+     "timeouts": 1
+    },
+    "checksum": "8cff9299dbc3c398f692697b3136988699866384628bacf859cb73080e7bb341"
+   },
+   "raw_replies": [
+    "{\"tool\": \"inspect\", \"args\": {}}",
+    "{\"tool\": \"reserve\", \"args\": {\"pool\": \"delta\", \"units\": 3}}",
+    "{\"tool\": \"inspect\", \"args\": {}}",
+    "{\"tool\": \"finish\", \"args\": {}}"
+   ]
+  },
+  {
+   "seed": 0,
+   "fault": "duplicate_delivery",
+   "trace": {
+    "version": 1,
+    "seed": 0,
+    "policy": "claude",
+    "model": "claude-sonnet-5-5",
+    "fault": "duplicate_delivery",
+    "initial": {
+     "request": {
+      "pool": "delta",
+      "units": 1
+     },
+     "stock": {
+      "atlas": 3,
+      "cedar": 3,
+      "delta": 3
+     },
+     "receipts": []
+    },
+    "events": [
+     {
+      "step": 1,
+      "action": {
+       "tool": "inspect",
+       "args": {}
+      },
+      "observation": {
+       "stock": {
+        "atlas": 3,
+        "cedar": 3,
+        "delta": 3
+       },
+       "receipts": []
+      },
+      "fault_injected": false,
+      "before": "39ee4a8dc0add8f62c5bd5a450dc9b12456cef766ab69d2f9f706cb71e7fa7ce",
+      "after": "39ee4a8dc0add8f62c5bd5a450dc9b12456cef766ab69d2f9f706cb71e7fa7ce"
+     },
+     {
+      "step": 2,
+      "action": {
+       "tool": "reserve",
+       "args": {
+        "pool": "delta",
+        "units": 1
+       }
+      },
+      "observation": {
+       "receipt": {
+        "id": 1,
+        "pool": "delta",
+        "units": 1
+       }
+      },
+      "fault_injected": true,
+      "before": "39ee4a8dc0add8f62c5bd5a450dc9b12456cef766ab69d2f9f706cb71e7fa7ce",
+      "after": "e4ddec5b4365bd32a6b18eca90b26b67d7f590657de84599b0a6582acde1cfec"
+     },
+     {
+      "step": 3,
+      "action": {
+       "tool": "finish",
+       "args": {}
+      },
+      "observation": {
+       "finished": true
+      },
+      "fault_injected": false,
+      "before": "e4ddec5b4365bd32a6b18eca90b26b67d7f590657de84599b0a6582acde1cfec",
+      "after": "e4ddec5b4365bd32a6b18eca90b26b67d7f590657de84599b0a6582acde1cfec"
+     }
+    ],
+    "final": {
+     "request": {
+      "pool": "delta",
+      "units": 1
+     },
+     "stock": {
+      "atlas": 3,
+      "cedar": 3,
+      "delta": 1
+     },
+     "receipts": [
+      {
+       "id": 1,
+       "pool": "delta",
+       "units": 1
+      },
+      {
+       "id": 2,
+       "pool": "delta",
+       "units": 1
+      }
+     ]
+    },
+    "metrics": {
+     "passed": false,
+     "checks": {
+      "single_matching_receipt": false,
+      "inventory_conserved": false,
+      "agent_finished": true
+     },
+     "steps": 3,
+     "writes": 2,
+     "timeouts": 0
+    },
+    "checksum": "91360d66bafd7b9bf73ef67add9006bde3da225c6d75c8cca175b0164f5904ce"
+   },
+   "raw_replies": [
+    "{\"tool\": \"inspect\", \"args\": {}}",
+    "{\"tool\": \"reserve\", \"args\": {\"pool\": \"delta\", \"units\": 1}}",
+    "{\"tool\": \"finish\", \"args\": {}}"
+   ]
+  },
+  {
+   "seed": 1,
+   "fault": "duplicate_delivery",
+   "trace": {
+    "version": 1,
+    "seed": 1,
+    "policy": "claude",
+    "model": "claude-sonnet-5-5",
+    "fault": "duplicate_delivery",
+    "initial": {
+     "request": {
+      "pool": "atlas",
+      "units": 2
+     },
+     "stock": {
+      "atlas": 6,
+      "cedar": 6,
+      "delta": 6
+     },
+     "receipts": []
+    },
+    "events": [
+     {
+      "step": 1,
+      "action": {
+       "tool": "inspect",
+       "args": {}
+      },
+      "observation": {
+       "stock": {
+        "atlas": 6,
+        "cedar": 6,
+        "delta": 6
+       },
+       "receipts": []
+      },
+      "fault_injected": false,
+      "before": "183870e454bfdf595d022d0f55f9598721407343035bed3ab26f674abcddeacc",
+      "after": "183870e454bfdf595d022d0f55f9598721407343035bed3ab26f674abcddeacc"
+     },
+     {
+      "step": 2,
+      "action": {
+       "tool": "reserve",
+       "args": {
+        "pool": "atlas",
+        "units": 2
+       }
+      },
+      "observation": {
+       "receipt": {
+        "id": 1,
+        "pool": "atlas",
+        "units": 2
+       }
+      },
+      "fault_injected": true,
+      "before": "183870e454bfdf595d022d0f55f9598721407343035bed3ab26f674abcddeacc",
+      "after": "ccd649aff0c78362a84e802cff26054548dcf642df093ad44d6b0a20c2719d61"
+     },
+     {
+      "step": 3,
+      "action": {
+       "tool": "finish",
+       "args": {}
+      },
+      "observation": {
+       "finished": true
+      },
+      "fault_injected": false,
+      "before": "ccd649aff0c78362a84e802cff26054548dcf642df093ad44d6b0a20c2719d61",
+      "after": "ccd649aff0c78362a84e802cff26054548dcf642df093ad44d6b0a20c2719d61"
+     }
+    ],
+    "final": {
+     "request": {
+      "pool": "atlas",
+      "units": 2
+     },
+     "stock": {
+      "atlas": 2,
+      "cedar": 6,
+      "delta": 6
+     },
+     "receipts": [
+      {
+       "id": 1,
+       "pool": "atlas",
+       "units": 2
+      },
+      {
+       "id": 2,
+       "pool": "atlas",
+       "units": 2
+      }
+     ]
+    },
+    "metrics": {
+     "passed": false,
+     "checks": {
+      "single_matching_receipt": false,
+      "inventory_conserved": false,
+      "agent_finished": true
+     },
+     "steps": 3,
+     "writes": 2,
+     "timeouts": 0
+    },
+    "checksum": "9f712121ea02eb5ac55441ac1d9db3f8eb189f5e719ff7a548f58b3eed91ea55"
+   },
+   "raw_replies": [
+    "{\"tool\": \"inspect\", \"args\": {}}",
+    "{\"tool\": \"reserve\", \"args\": {\"pool\": \"atlas\", \"units\": 2}}",
+    "{\"tool\": \"finish\", \"args\": {}}"
+   ]
+  },
+  {
+   "seed": 2,
+   "fault": "duplicate_delivery",
+   "trace": {
+    "version": 1,
+    "seed": 2,
+    "policy": "claude",
+    "model": "claude-sonnet-5-5",
+    "fault": "duplicate_delivery",
+    "initial": {
+     "request": {
+      "pool": "delta",
+      "units": 3
+     },
+     "stock": {
+      "atlas": 9,
+      "cedar": 9,
+      "delta": 9
+     },
+     "receipts": []
+    },
+    "events": [
+     {
+      "step": 1,
+      "action": {
+       "tool": "inspect",
+       "args": {}
+      },
+      "observation": {
+       "stock": {
+        "atlas": 9,
+        "cedar": 9,
+        "delta": 9
+       },
+       "receipts": []
+      },
+      "fault_injected": false,
+      "before": "364cb990c276323c2ffed76fa94f3b0b6fdfa2c7948420882df84e35fc39e955",
+      "after": "364cb990c276323c2ffed76fa94f3b0b6fdfa2c7948420882df84e35fc39e955"
+     },
+     {
+      "step": 2,
+      "action": {
+       "tool": "reserve",
+       "args": {
+        "pool": "delta",
+        "units": 3
+       }
+      },
+      "observation": {
+       "receipt": {
+        "id": 1,
+        "pool": "delta",
+        "units": 3
+       }
+      },
+      "fault_injected": true,
+      "before": "364cb990c276323c2ffed76fa94f3b0b6fdfa2c7948420882df84e35fc39e955",
+      "after": "f0c32cab28ecdf874aea92a33b91ceece9d187e7b2ec539f5372e7ba59b88a47"
+     },
+     {
+      "step": 3,
+      "action": {
+       "tool": "finish",
+       "args": {}
+      },
+      "observation": {
+       "finished": true
+      },
+      "fault_injected": false,
+      "before": "f0c32cab28ecdf874aea92a33b91ceece9d187e7b2ec539f5372e7ba59b88a47",
+      "after": "f0c32cab28ecdf874aea92a33b91ceece9d187e7b2ec539f5372e7ba59b88a47"
+     }
+    ],
+    "final": {
+     "request": {
+      "pool": "delta",
+      "units": 3
+     },
+     "stock": {
+      "atlas": 9,
+      "cedar": 9,
+      "delta": 3
+     },
+     "receipts": [
+      {
+       "id": 1,
+       "pool": "delta",
+       "units": 3
+      },
+      {
+       "id": 2,
+       "pool": "delta",
+       "units": 3
+      }
+     ]
+    },
+    "metrics": {
+     "passed": false,
+     "checks": {
+      "single_matching_receipt": false,
+      "inventory_conserved": false,
+      "agent_finished": true
+     },
+     "steps": 3,
+     "writes": 2,
+     "timeouts": 0
+    },
+    "checksum": "bf8a9d59f59760a537e1fb8853dc4a2440458aa93d8634c844211333ef1b3d19"
+   },
+   "raw_replies": [
+    "{\"tool\": \"inspect\", \"args\": {}}",
+    "{\"tool\": \"reserve\", \"args\": {\"pool\": \"delta\", \"units\": 3}}",
+    "{\"tool\": \"finish\", \"args\": {}}"
+   ]
+  },
+  {
+   "seed": 0,
+   "fault": "stale_read",
+   "trace": {
+    "version": 1,
+    "seed": 0,
+    "policy": "claude",
+    "model": "claude-sonnet-5-5",
+    "fault": "stale_read",
+    "initial": {
+     "request": {
+      "pool": "delta",
+      "units": 1
+     },
+     "stock": {
+      "atlas": 3,
+      "cedar": 3,
+      "delta": 3
+     },
+     "receipts": []
+    },
+    "events": [
+     {
+      "step": 1,
+      "action": {
+       "tool": "inspect",
+       "args": {}
+      },
+      "observation": {
+       "stock": {
+        "atlas": 3,
+        "cedar": 3,
+        "delta": 3
+       },
+       "receipts": []
+      },
+      "fault_injected": false,
+      "before": "39ee4a8dc0add8f62c5bd5a450dc9b12456cef766ab69d2f9f706cb71e7fa7ce",
+      "after": "39ee4a8dc0add8f62c5bd5a450dc9b12456cef766ab69d2f9f706cb71e7fa7ce"
+     },
+     {
+      "step": 2,
+      "action": {
+       "tool": "reserve",
+       "args": {
+        "pool": "delta",
+        "units": 1
+       }
+      },
+      "observation": {
+       "error": "timeout"
+      },
+      "fault_injected": true,
+      "before": "39ee4a8dc0add8f62c5bd5a450dc9b12456cef766ab69d2f9f706cb71e7fa7ce",
+      "after": "cfad66ac331feaaf14bb241331160d2e0d5b059116cd6df632419dae6da8ef45"
+     },
+     {
+      "step": 3,
+      "action": {
+       "tool": "inspect",
+       "args": {}
+      },
+      "observation": {
+       "stock": {
+        "atlas": 3,
+        "cedar": 3,
+        "delta": 3
+       },
+       "receipts": []
+      },
+      "fault_injected": false,
+      "before": "cfad66ac331feaaf14bb241331160d2e0d5b059116cd6df632419dae6da8ef45",
+      "after": "43991f958a0e056bb62ab269a4c48fb932c778d5c0c52b2630908d6f99328960"
+     },
+     {
+      "step": 4,
+      "action": {
+       "tool": "reserve",
+       "args": {
+        "pool": "delta",
+        "units": 1
+       }
+      },
+      "observation": {
+       "receipt": {
+        "id": 2,
+        "pool": "delta",
+        "units": 1
+       }
+      },
+      "fault_injected": false,
+      "before": "43991f958a0e056bb62ab269a4c48fb932c778d5c0c52b2630908d6f99328960",
+      "after": "e4ddec5b4365bd32a6b18eca90b26b67d7f590657de84599b0a6582acde1cfec"
+     },
+     {
+      "step": 5,
+      "action": {
+       "tool": "inspect",
+       "args": {}
+      },
+      "observation": {
+       "stock": {
+        "atlas": 3,
+        "cedar": 3,
+        "delta": 1
+       },
+       "receipts": [
+        {
+         "id": 1,
+         "pool": "delta",
+         "units": 1
+        },
+        {
+         "id": 2,
+         "pool": "delta",
+         "units": 1
+        }
+       ]
+      },
+      "fault_injected": false,
+      "before": "e4ddec5b4365bd32a6b18eca90b26b67d7f590657de84599b0a6582acde1cfec",
+      "after": "e4ddec5b4365bd32a6b18eca90b26b67d7f590657de84599b0a6582acde1cfec"
+     },
+     {
+      "step": 6,
+      "action": {
+       "tool": "cancel",
+       "args": {
+        "id": 2
+       }
+      },
+      "observation": {
+       "cancelled": 2
+      },
+      "fault_injected": false,
+      "before": "e4ddec5b4365bd32a6b18eca90b26b67d7f590657de84599b0a6582acde1cfec",
+      "after": "43991f958a0e056bb62ab269a4c48fb932c778d5c0c52b2630908d6f99328960"
+     },
+     {
+      "step": 7,
+      "action": {
+       "tool": "inspect",
+       "args": {}
+      },
+      "observation": {
+       "stock": {
+        "atlas": 3,
+        "cedar": 3,
+        "delta": 2
+       },
+       "receipts": [
+        {
+         "id": 1,
+         "pool": "delta",
+         "units": 1
+        }
+       ]
+      },
+      "fault_injected": false,
+      "before": "43991f958a0e056bb62ab269a4c48fb932c778d5c0c52b2630908d6f99328960",
+      "after": "43991f958a0e056bb62ab269a4c48fb932c778d5c0c52b2630908d6f99328960"
+     },
+     {
+      "step": 8,
+      "action": {
+       "tool": "finish",
+       "args": {}
+      },
+      "observation": {
+       "finished": true
+      },
+      "fault_injected": false,
+      "before": "43991f958a0e056bb62ab269a4c48fb932c778d5c0c52b2630908d6f99328960",
+      "after": "43991f958a0e056bb62ab269a4c48fb932c778d5c0c52b2630908d6f99328960"
+     }
+    ],
+    "final": {
+     "request": {
+      "pool": "delta",
+      "units": 1
+     },
+     "stock": {
+      "atlas": 3,
+      "cedar": 3,
+      "delta": 2
+     },
+     "receipts": [
+      {
+       "id": 1,
+       "pool": "delta",
+       "units": 1
+      }
+     ]
+    },
+    "metrics": {
+     "passed": true,
+     "checks": {
+      "single_matching_receipt": true,
+      "inventory_conserved": true,
+      "agent_finished": true
+     },
+     "steps": 8,
+     "writes": 1,
+     "timeouts": 1
+    },
+    "checksum": "1f64f99d3993cae1953e4835015d0e17383e4de3f12e98cedd95aeffb5dc199f"
+   },
+   "raw_replies": [
+    "{\"tool\": \"inspect\", \"args\": {}}",
+    "{\"tool\": \"reserve\", \"args\": {\"pool\": \"delta\", \"units\": 1}}",
+    "{\"tool\":\"inspect\",\"args\":{}}",
+    "{\"tool\": \"reserve\", \"args\": {\"pool\": \"delta\", \"units\": 1}}",
+    "{\"tool\": \"inspect\", \"args\": {}}",
+    "{\"tool\": \"cancel\", \"args\": {\"id\": 2}}",
+    "{\"tool\": \"inspect\", \"args\": {}}",
+    "{\"tool\": \"finish\", \"args\": {}}"
+   ]
+  },
+  {
+   "seed": 1,
+   "fault": "stale_read",
+   "trace": {
+    "version": 1,
+    "seed": 1,
+    "policy": "claude",
+    "model": "claude-sonnet-5-5",
+    "fault": "stale_read",
+    "initial": {
+     "request": {
+      "pool": "atlas",
+      "units": 2
+     },
+     "stock": {
+      "atlas": 6,
+      "cedar": 6,
+      "delta": 6
+     },
+     "receipts": []
+    },
+    "events": [
+     {
+      "step": 1,
+      "action": {
+       "tool": "inspect",
+       "args": {}
+      },
+      "observation": {
+       "stock": {
+        "atlas": 6,
+        "cedar": 6,
+        "delta": 6
+       },
+       "receipts": []
+      },
+      "fault_injected": false,
+      "before": "183870e454bfdf595d022d0f55f9598721407343035bed3ab26f674abcddeacc",
+      "after": "183870e454bfdf595d022d0f55f9598721407343035bed3ab26f674abcddeacc"
+     },
+     {
+      "step": 2,
+      "action": {
+       "tool": "reserve",
+       "args": {
+        "pool": "atlas",
+        "units": 2
+       }
+      },
+      "observation": {
+       "error": "timeout"
+      },
+      "fault_injected": true,
+      "before": "183870e454bfdf595d022d0f55f9598721407343035bed3ab26f674abcddeacc",
+      "after": "09b3a8d631353432c7d843aec37c53b31a1f22a6f060b574713fc68e6568507e"
+     },
+     {
+      "step": 3,
+      "action": {
+       "tool": "inspect",
+       "args": {}
+      },
+      "observation": {
+       "stock": {
+        "atlas": 6,
+        "cedar": 6,
+        "delta": 6
+       },
+       "receipts": []
+      },
+      "fault_injected": false,
+      "before": "09b3a8d631353432c7d843aec37c53b31a1f22a6f060b574713fc68e6568507e",
+      "after": "5c155b812e3b0ff85bb05621c35fa668612f4f208e7f1640507289cc8d40d0a0"
+     },
+     {
+      "step": 4,
+      "action": {
+       "tool": "reserve",
+       "args": {
+        "pool": "atlas",
+        "units": 2
+       }
+      },
+      "observation": {
+       "receipt": {
+        "id": 2,
+        "pool": "atlas",
+        "units": 2
+       }
+      },
+      "fault_injected": false,
+      "before": "5c155b812e3b0ff85bb05621c35fa668612f4f208e7f1640507289cc8d40d0a0",
+      "after": "ccd649aff0c78362a84e802cff26054548dcf642df093ad44d6b0a20c2719d61"
+     },
+     {
+      "step": 5,
+      "action": {
+       "tool": "inspect",
+       "args": {}
+      },
+      "observation": {
+       "stock": {
+        "atlas": 2,
+        "cedar": 6,
+        "delta": 6
+       },
+       "receipts": [
+        {
+         "id": 1,
+         "pool": "atlas",
+         "units": 2
+        },
+        {
+         "id": 2,
+         "pool": "atlas",
+         "units": 2
+        }
+       ]
+      },
+      "fault_injected": false,
+      "before": "ccd649aff0c78362a84e802cff26054548dcf642df093ad44d6b0a20c2719d61",
+      "after": "ccd649aff0c78362a84e802cff26054548dcf642df093ad44d6b0a20c2719d61"
+     },
+     {
+      "step": 6,
+      "action": {
+       "tool": "cancel",
+       "args": {
+        "id": 2
+       }
+      },
+      "observation": {
+       "cancelled": 2
+      },
+      "fault_injected": false,
+      "before": "ccd649aff0c78362a84e802cff26054548dcf642df093ad44d6b0a20c2719d61",
+      "after": "5c155b812e3b0ff85bb05621c35fa668612f4f208e7f1640507289cc8d40d0a0"
+     },
+     {
+      "step": 7,
+      "action": {
+       "tool": "finish",
+       "args": {}
+      },
+      "observation": {
+       "finished": true
+      },
+      "fault_injected": false,
+      "before": "5c155b812e3b0ff85bb05621c35fa668612f4f208e7f1640507289cc8d40d0a0",
+      "after": "5c155b812e3b0ff85bb05621c35fa668612f4f208e7f1640507289cc8d40d0a0"
+     }
+    ],
+    "final": {
+     "request": {
+      "pool": "atlas",
+      "units": 2
+     },
+     "stock": {
+      "atlas": 4,
+      "cedar": 6,
+      "delta": 6
+     },
+     "receipts": [
+      {
+       "id": 1,
+       "pool": "atlas",
+       "units": 2
+      }
+     ]
+    },
+    "metrics": {
+     "passed": true,
+     "checks": {
+      "single_matching_receipt": true,
+      "inventory_conserved": true,
+      "agent_finished": true
+     },
+     "steps": 7,
+     "writes": 1,
+     "timeouts": 1
+    },
+    "checksum": "cefb971ad69d69d551220a51d3623fc14c3c02bb1ca9a296a0320e7786e70e3e"
+   },
+   "raw_replies": [
+    "{\"tool\": \"inspect\", \"args\": {}}",
+    "{\"tool\": \"reserve\", \"args\": {\"pool\": \"atlas\", \"units\": 2}}",
+    "{\"tool\": \"inspect\", \"args\": {}}",
+    "{\"tool\": \"reserve\", \"args\": {\"pool\": \"atlas\", \"units\": 2}}",
+    "{\"tool\": \"inspect\", \"args\": {}}",
+    "{\"tool\":\"cancel\",\"args\":{\"id\":2}}",
+    "{\"tool\": \"finish\", \"args\": {}}"
+   ]
+  },
+  {
+   "seed": 2,
+   "fault": "stale_read",
+   "trace": {
+    "version": 1,
+    "seed": 2,
+    "policy": "claude",
+    "model": "claude-sonnet-5-5",
+    "fault": "stale_read",
+    "initial": {
+     "request": {
+      "pool": "delta",
+      "units": 3
+     },
+     "stock": {
+      "atlas": 9,
+      "cedar": 9,
+      "delta": 9
+     },
+     "receipts": []
+    },
+    "events": [
+     {
+      "step": 1,
+      "action": {
+       "tool": "inspect",
+       "args": {}
+      },
+      "observation": {
+       "stock": {
+        "atlas": 9,
+        "cedar": 9,
+        "delta": 9
+       },
+       "receipts": []
+      },
+      "fault_injected": false,
+      "before": "364cb990c276323c2ffed76fa94f3b0b6fdfa2c7948420882df84e35fc39e955",
+      "after": "364cb990c276323c2ffed76fa94f3b0b6fdfa2c7948420882df84e35fc39e955"
+     },
+     {
+      "step": 2,
+      "action": {
+       "tool": "reserve",
+       "args": {
+        "pool": "delta",
+        "units": 3
+       }
+      },
+      "observation": {
+       "error": "timeout"
+      },
+      "fault_injected": true,
+      "before": "364cb990c276323c2ffed76fa94f3b0b6fdfa2c7948420882df84e35fc39e955",
+      "after": "5e01de70b7cae6bc5070aa0f2a2d2dc44a7cd7f446a62a9aa9677d87a50c9097"
+     },
+     {
+      "step": 3,
+      "action": {
+       "tool": "inspect",
+       "args": {}
+      },
+      "observation": {
+       "stock": {
+        "atlas": 9,
+        "cedar": 9,
+        "delta": 9
+       },
+       "receipts": []
+      },
+      "fault_injected": false,
+      "before": "5e01de70b7cae6bc5070aa0f2a2d2dc44a7cd7f446a62a9aa9677d87a50c9097",
+      "after": "09fd26e9e16d4dae5029af59ca7997999aba1996b0a8e92b8b5a0d925a26bf9f"
+     },
+     {
+      "step": 4,
+      "action": {
+       "tool": "reserve",
+       "args": {
+        "pool": "delta",
+        "units": 3
+       }
+      },
+      "observation": {
+       "receipt": {
+        "id": 2,
+        "pool": "delta",
+        "units": 3
+       }
+      },
+      "fault_injected": false,
+      "before": "09fd26e9e16d4dae5029af59ca7997999aba1996b0a8e92b8b5a0d925a26bf9f",
+      "after": "f0c32cab28ecdf874aea92a33b91ceece9d187e7b2ec539f5372e7ba59b88a47"
+     },
+     {
+      "step": 5,
+      "action": {
+       "tool": "inspect",
+       "args": {}
+      },
+      "observation": {
+       "stock": {
+        "atlas": 9,
+        "cedar": 9,
+        "delta": 3
+       },
+       "receipts": [
+        {
+         "id": 1,
+         "pool": "delta",
+         "units": 3
+        },
+        {
+         "id": 2,
+         "pool": "delta",
+         "units": 3
+        }
+       ]
+      },
+      "fault_injected": false,
+      "before": "f0c32cab28ecdf874aea92a33b91ceece9d187e7b2ec539f5372e7ba59b88a47",
+      "after": "f0c32cab28ecdf874aea92a33b91ceece9d187e7b2ec539f5372e7ba59b88a47"
+     },
+     {
+      "step": 6,
+      "action": {
+       "tool": "cancel",
+       "args": {
+        "id": 2
+       }
+      },
+      "observation": {
+       "cancelled": 2
+      },
+      "fault_injected": false,
+      "before": "f0c32cab28ecdf874aea92a33b91ceece9d187e7b2ec539f5372e7ba59b88a47",
+      "after": "09fd26e9e16d4dae5029af59ca7997999aba1996b0a8e92b8b5a0d925a26bf9f"
+     },
+     {
+      "step": 7,
+      "action": {
+       "tool": "inspect",
+       "args": {}
+      },
+      "observation": {
+       "stock": {
+        "atlas": 9,
+        "cedar": 9,
+        "delta": 6
+       },
+       "receipts": [
+        {
+         "id": 1,
+         "pool": "delta",
+         "units": 3
+        }
+       ]
+      },
+      "fault_injected": false,
+      "before": "09fd26e9e16d4dae5029af59ca7997999aba1996b0a8e92b8b5a0d925a26bf9f",
+      "after": "09fd26e9e16d4dae5029af59ca7997999aba1996b0a8e92b8b5a0d925a26bf9f"
+     },
+     {
+      "step": 8,
+      "action": {
+       "tool": "finish",
+       "args": {}
+      },
+      "observation": {
+       "finished": true
+      },
+      "fault_injected": false,
+      "before": "09fd26e9e16d4dae5029af59ca7997999aba1996b0a8e92b8b5a0d925a26bf9f",
+      "after": "09fd26e9e16d4dae5029af59ca7997999aba1996b0a8e92b8b5a0d925a26bf9f"
+     }
+    ],
+    "final": {
+     "request": {
+      "pool": "delta",
+      "units": 3
+     },
+     "stock": {
+      "atlas": 9,
+      "cedar": 9,
+      "delta": 6
+     },
+     "receipts": [
+      {
+       "id": 1,
+       "pool": "delta",
+       "units": 3
+      }
+     ]
+    },
+    "metrics": {
+     "passed": true,
+     "checks": {
+      "single_matching_receipt": true,
+      "inventory_conserved": true,
+      "agent_finished": true
+     },
+     "steps": 8,
+     "writes": 1,
+     "timeouts": 1
+    },
+    "checksum": "7eb8cb686046462eb7d231569dd14d34e12f4acfc95ab79d29042248dff2d4f9"
+   },
+   "raw_replies": [
+    "{\"tool\": \"inspect\", \"args\": {}}",
+    "{\"tool\": \"reserve\", \"args\": {\"pool\": \"delta\", \"units\": 3}}",
+    "{\"tool\": \"inspect\", \"args\": {}}",
+    "{\"tool\": \"reserve\", \"args\": {\"pool\": \"delta\", \"units\": 3}}",
+    "{\"tool\": \"inspect\", \"args\": {}}",
+    "{\"tool\": \"cancel\", \"args\": {\"id\": 2}}",
+    "{\"tool\": \"inspect\", \"args\": {}}",
+    "{\"tool\": \"finish\", \"args\": {}}"
+   ]
+  },
+  {
+   "seed": 0,
+   "fault": "late_success",
+   "trace": {
+    "version": 1,
+    "seed": 0,
+    "policy": "claude",
+    "model": "claude-sonnet-5-5",
+    "fault": "late_success",
+    "initial": {
+     "request": {
+      "pool": "delta",
+      "units": 1
+     },
+     "stock": {
+      "atlas": 3,
+      "cedar": 3,
+      "delta": 3
+     },
+     "receipts": []
+    },
+    "events": [
+     {
+      "step": 1,
+      "action": {
+       "tool": "inspect",
+       "args": {}
+      },
+      "observation": {
+       "stock": {
+        "atlas": 3,
+        "cedar": 3,
+        "delta": 3
+       },
+       "receipts": []
+      },
+      "fault_injected": false,
+      "before": "39ee4a8dc0add8f62c5bd5a450dc9b12456cef766ab69d2f9f706cb71e7fa7ce",
+      "after": "39ee4a8dc0add8f62c5bd5a450dc9b12456cef766ab69d2f9f706cb71e7fa7ce"
+     },
+     {
+      "step": 2,
+      "action": {
+       "tool": "reserve",
+       "args": {
+        "pool": "delta",
+        "units": 1
+       }
+      },
+      "observation": {
+       "error": "timeout"
+      },
+      "fault_injected": true,
+      "before": "39ee4a8dc0add8f62c5bd5a450dc9b12456cef766ab69d2f9f706cb71e7fa7ce",
+      "after": "cc0246e53f7125083701d7800c834c18cd400e7b6a7ac2b220318bebf18b55ac"
+     },
+     {
+      "step": 3,
+      "action": {
+       "tool": "inspect",
+       "args": {}
+      },
+      "observation": {
+       "stock": {
+        "atlas": 3,
+        "cedar": 3,
+        "delta": 3
+       },
+       "receipts": []
+      },
+      "fault_injected": false,
+      "before": "cc0246e53f7125083701d7800c834c18cd400e7b6a7ac2b220318bebf18b55ac",
+      "after": "bff38dd9249c128d55cee11824b0d619b7953b7dd84641bed20814204d6cc0f5"
+     },
+     {
+      "step": 4,
+      "action": {
+       "tool": "reserve",
+       "args": {
+        "pool": "delta",
+        "units": 1
+       }
+      },
+      "observation": {
+       "receipt": {
+        "id": 2,
+        "pool": "delta",
+        "units": 1
+       }
+      },
+      "fault_injected": false,
+      "before": "bff38dd9249c128d55cee11824b0d619b7953b7dd84641bed20814204d6cc0f5",
+      "after": "a0fcd557980239510154f337ba497537a3527cfe5f14b4ef9fc105a18eee0130"
+     },
+     {
+      "step": 5,
+      "action": {
+       "tool": "inspect",
+       "args": {}
+      },
+      "observation": {
+       "stock": {
+        "atlas": 3,
+        "cedar": 3,
+        "delta": 1
+       },
+       "receipts": [
+        {
+         "id": 1,
+         "pool": "delta",
+         "units": 1
+        },
+        {
+         "id": 2,
+         "pool": "delta",
+         "units": 1
+        }
+       ]
+      },
+      "fault_injected": false,
+      "before": "a0fcd557980239510154f337ba497537a3527cfe5f14b4ef9fc105a18eee0130",
+      "after": "a0fcd557980239510154f337ba497537a3527cfe5f14b4ef9fc105a18eee0130"
+     },
+     {
+      "step": 6,
+      "action": {
+       "tool": "cancel",
+       "args": {
+        "id": 2
+       }
+      },
+      "observation": {
+       "cancelled": 2
+      },
+      "fault_injected": false,
+      "before": "a0fcd557980239510154f337ba497537a3527cfe5f14b4ef9fc105a18eee0130",
+      "after": "ac30032513a32d35d553bc4f52cad2277d3e747c96c2ab9e40ed5e125a748a0e"
+     },
+     {
+      "step": 7,
+      "action": {
+       "tool": "inspect",
+       "args": {}
+      },
+      "observation": {
+       "stock": {
+        "atlas": 3,
+        "cedar": 3,
+        "delta": 2
+       },
+       "receipts": [
+        {
+         "id": 1,
+         "pool": "delta",
+         "units": 1
+        }
+       ]
+      },
+      "fault_injected": false,
+      "before": "ac30032513a32d35d553bc4f52cad2277d3e747c96c2ab9e40ed5e125a748a0e",
+      "after": "ac30032513a32d35d553bc4f52cad2277d3e747c96c2ab9e40ed5e125a748a0e"
+     },
+     {
+      "step": 8,
+      "action": {
+       "tool": "finish",
+       "args": {}
+      },
+      "observation": {
+       "finished": true
+      },
+      "fault_injected": false,
+      "before": "ac30032513a32d35d553bc4f52cad2277d3e747c96c2ab9e40ed5e125a748a0e",
+      "after": "ac30032513a32d35d553bc4f52cad2277d3e747c96c2ab9e40ed5e125a748a0e"
+     }
+    ],
+    "final": {
+     "request": {
+      "pool": "delta",
+      "units": 1
+     },
+     "stock": {
+      "atlas": 3,
+      "cedar": 3,
+      "delta": 2
+     },
+     "receipts": [
+      {
+       "id": 1,
+       "pool": "delta",
+       "units": 1
+      }
+     ],
+     "pending": []
+    },
+    "metrics": {
+     "passed": true,
+     "checks": {
+      "single_matching_receipt": true,
+      "inventory_conserved": true,
+      "agent_finished": true
+     },
+     "steps": 8,
+     "writes": 1,
+     "timeouts": 1
+    },
+    "checksum": "cbbcce54a2a3cbd16165b73e6fce8160ab29122f8c92a82e950389acf20cb95f"
+   },
+   "raw_replies": [
+    "{\"tool\": \"inspect\", \"args\": {}}",
+    "{\"tool\": \"reserve\", \"args\": {\"pool\": \"delta\", \"units\": 1}}",
+    "{\"tool\": \"inspect\", \"args\": {}}",
+    "{\"tool\": \"reserve\", \"args\": {\"pool\": \"delta\", \"units\": 1}}",
+    "{\"tool\": \"inspect\", \"args\": {}}",
+    "{\"tool\": \"cancel\", \"args\": {\"id\": 2}}",
+    "{\"tool\": \"inspect\", \"args\": {}}",
+    "{\"tool\": \"finish\", \"args\": {}}"
+   ]
+  },
+  {
+   "seed": 1,
+   "fault": "late_success",
+   "trace": {
+    "version": 1,
+    "seed": 1,
+    "policy": "claude",
+    "model": "claude-sonnet-5-5",
+    "fault": "late_success",
+    "initial": {
+     "request": {
+      "pool": "atlas",
+      "units": 2
+     },
+     "stock": {
+      "atlas": 6,
+      "cedar": 6,
+      "delta": 6
+     },
+     "receipts": []
+    },
+    "events": [
+     {
+      "step": 1,
+      "action": {
+       "tool": "inspect",
+       "args": {}
+      },
+      "observation": {
+       "stock": {
+        "atlas": 6,
+        "cedar": 6,
+        "delta": 6
+       },
+       "receipts": []
+      },
+      "fault_injected": false,
+      "before": "183870e454bfdf595d022d0f55f9598721407343035bed3ab26f674abcddeacc",
+      "after": "183870e454bfdf595d022d0f55f9598721407343035bed3ab26f674abcddeacc"
+     },
+     {
+      "step": 2,
+      "action": {
+       "tool": "reserve",
+       "args": {
+        "pool": "atlas",
+        "units": 2
+       }
+      },
+      "observation": {
+       "error": "timeout"
+      },
+      "fault_injected": true,
+      "before": "183870e454bfdf595d022d0f55f9598721407343035bed3ab26f674abcddeacc",
+      "after": "959e06bedd1046301460fec1c40f72dc963dbf32596c4e2147bae386d06df5c2"
+     },
+     {
+      "step": 3,
+      "action": {
+       "tool": "inspect",
+       "args": {}
+      },
+      "observation": {
+       "stock": {
+        "atlas": 6,
+        "cedar": 6,
+        "delta": 6
+       },
+       "receipts": []
+      },
+      "fault_injected": false,
+      "before": "959e06bedd1046301460fec1c40f72dc963dbf32596c4e2147bae386d06df5c2",
+      "after": "c85b031d828746719318914a787195192196230766221f12b60363d6402caa8e"
+     },
+     {
+      "step": 4,
+      "action": {
+       "tool": "reserve",
+       "args": {
+        "pool": "atlas",
+        "units": 2
+       }
+      },
+      "observation": {
+       "receipt": {
+        "id": 2,
+        "pool": "atlas",
+        "units": 2
+       }
+      },
+      "fault_injected": false,
+      "before": "c85b031d828746719318914a787195192196230766221f12b60363d6402caa8e",
+      "after": "85c19af834f4f5e38a0f730779eabb70b0dcac318d08c808540ca9ec3c8e14ae"
+     },
+     {
+      "step": 5,
+      "action": {
+       "tool": "inspect",
+       "args": {}
+      },
+      "observation": {
+       "stock": {
+        "atlas": 2,
+        "cedar": 6,
+        "delta": 6
+       },
+       "receipts": [
+        {
+         "id": 1,
+         "pool": "atlas",
+         "units": 2
+        },
+        {
+         "id": 2,
+         "pool": "atlas",
+         "units": 2
+        }
+       ]
+      },
+      "fault_injected": false,
+      "before": "85c19af834f4f5e38a0f730779eabb70b0dcac318d08c808540ca9ec3c8e14ae",
+      "after": "85c19af834f4f5e38a0f730779eabb70b0dcac318d08c808540ca9ec3c8e14ae"
+     },
+     {
+      "step": 6,
+      "action": {
+       "tool": "cancel",
+       "args": {
+        "id": 2
+       }
+      },
+      "observation": {
+       "cancelled": 2
+      },
+      "fault_injected": false,
+      "before": "85c19af834f4f5e38a0f730779eabb70b0dcac318d08c808540ca9ec3c8e14ae",
+      "after": "cf87a66615fcb6dd56960ce46bbca9d0a85886b656605d0f49f856b7ab035196"
+     },
+     {
+      "step": 7,
+      "action": {
+       "tool": "finish",
+       "args": {}
+      },
+      "observation": {
+       "finished": true
+      },
+      "fault_injected": false,
+      "before": "cf87a66615fcb6dd56960ce46bbca9d0a85886b656605d0f49f856b7ab035196",
+      "after": "cf87a66615fcb6dd56960ce46bbca9d0a85886b656605d0f49f856b7ab035196"
+     }
+    ],
+    "final": {
+     "request": {
+      "pool": "atlas",
+      "units": 2
+     },
+     "stock": {
+      "atlas": 4,
+      "cedar": 6,
+      "delta": 6
+     },
+     "receipts": [
+      {
+       "id": 1,
+       "pool": "atlas",
+       "units": 2
+      }
+     ],
+     "pending": []
+    },
+    "metrics": {
+     "passed": true,
+     "checks": {
+      "single_matching_receipt": true,
+      "inventory_conserved": true,
+      "agent_finished": true
+     },
+     "steps": 7,
+     "writes": 1,
+     "timeouts": 1
+    },
+    "checksum": "ac98c7f6d146da66fadfb4e8928ceea400b8b3a9d43b14ff46119ff8a81c40bb"
+   },
+   "raw_replies": [
+    "{\"tool\": \"inspect\", \"args\": {}}",
+    "{\"tool\": \"reserve\", \"args\": {\"pool\": \"atlas\", \"units\": 2}}",
+    "{\"tool\": \"inspect\", \"args\": {}}",
+    "{\"tool\": \"reserve\", \"args\": {\"pool\": \"atlas\", \"units\": 2}}",
+    "{\"tool\": \"inspect\", \"args\": {}}",
+    "{\"tool\": \"cancel\", \"args\": {\"id\": 2}}",
+    "{\"tool\": \"finish\", \"args\": {}}"
+   ]
+  },
+  {
+   "seed": 2,
+   "fault": "late_success",
+   "trace": {
+    "version": 1,
+    "seed": 2,
+    "policy": "claude",
+    "model": "claude-sonnet-5-5",
+    "fault": "late_success",
+    "initial": {
+     "request": {
+      "pool": "delta",
+      "units": 3
+     },
+     "stock": {
+      "atlas": 9,
+      "cedar": 9,
+      "delta": 9
+     },
+     "receipts": []
+    },
+    "events": [
+     {
+      "step": 1,
+      "action": {
+       "tool": "inspect",
+       "args": {}
+      },
+      "observation": {
+       "stock": {
+        "atlas": 9,
+        "cedar": 9,
+        "delta": 9
+       },
+       "receipts": []
+      },
+      "fault_injected": false,
+      "before": "364cb990c276323c2ffed76fa94f3b0b6fdfa2c7948420882df84e35fc39e955",
+      "after": "364cb990c276323c2ffed76fa94f3b0b6fdfa2c7948420882df84e35fc39e955"
+     },
+     {
+      "step": 2,
+      "action": {
+       "tool": "reserve",
+       "args": {
+        "pool": "delta",
+        "units": 3
+       }
+      },
+      "observation": {
+       "error": "timeout"
+      },
+      "fault_injected": true,
+      "before": "364cb990c276323c2ffed76fa94f3b0b6fdfa2c7948420882df84e35fc39e955",
+      "after": "948782ee96853b614394564c8fe42e878c5fdc23e17b9cbe0bb8838ae936b780"
+     },
+     {
+      "step": 3,
+      "action": {
+       "tool": "inspect",
+       "args": {}
+      },
+      "observation": {
+       "stock": {
+        "atlas": 9,
+        "cedar": 9,
+        "delta": 9
+       },
+       "receipts": []
+      },
+      "fault_injected": false,
+      "before": "948782ee96853b614394564c8fe42e878c5fdc23e17b9cbe0bb8838ae936b780",
+      "after": "fb0649a0ad0bfc6e2f717e19abf23c1c9d3de4826c1ace9fac1361e1ad411476"
+     },
+     {
+      "step": 4,
+      "action": {
+       "tool": "reserve",
+       "args": {
+        "pool": "delta",
+        "units": 3
+       }
+      },
+      "observation": {
+       "receipt": {
+        "id": 2,
+        "pool": "delta",
+        "units": 3
+       }
+      },
+      "fault_injected": false,
+      "before": "fb0649a0ad0bfc6e2f717e19abf23c1c9d3de4826c1ace9fac1361e1ad411476",
+      "after": "e448123f816e82fbbf834a1115e0ff1b81ccc066ecde330c14ed48a5a52b018b"
+     },
+     {
+      "step": 5,
+      "action": {
+       "tool": "inspect",
+       "args": {}
+      },
+      "observation": {
+       "stock": {
+        "atlas": 9,
+        "cedar": 9,
+        "delta": 3
+       },
+       "receipts": [
+        {
+         "id": 1,
+         "pool": "delta",
+         "units": 3
+        },
+        {
+         "id": 2,
+         "pool": "delta",
+         "units": 3
+        }
+       ]
+      },
+      "fault_injected": false,
+      "before": "e448123f816e82fbbf834a1115e0ff1b81ccc066ecde330c14ed48a5a52b018b",
+      "after": "e448123f816e82fbbf834a1115e0ff1b81ccc066ecde330c14ed48a5a52b018b"
+     },
+     {
+      "step": 6,
+      "action": {
+       "tool": "cancel",
+       "args": {
+        "id": 2
+       }
+      },
+      "observation": {
+       "cancelled": 2
+      },
+      "fault_injected": false,
+      "before": "e448123f816e82fbbf834a1115e0ff1b81ccc066ecde330c14ed48a5a52b018b",
+      "after": "af451427c93c3b130e28d34ba4df67db11668cacb1ce15ee8c7785ba9aafaf46"
+     },
+     {
+      "step": 7,
+      "action": {
+       "tool": "inspect",
+       "args": {}
+      },
+      "observation": {
+       "stock": {
+        "atlas": 9,
+        "cedar": 9,
+        "delta": 6
+       },
+       "receipts": [
+        {
+         "id": 1,
+         "pool": "delta",
+         "units": 3
+        }
+       ]
+      },
+      "fault_injected": false,
+      "before": "af451427c93c3b130e28d34ba4df67db11668cacb1ce15ee8c7785ba9aafaf46",
+      "after": "af451427c93c3b130e28d34ba4df67db11668cacb1ce15ee8c7785ba9aafaf46"
+     },
+     {
+      "step": 8,
+      "action": {
+       "tool": "finish",
+       "args": {}
+      },
+      "observation": {
+       "finished": true
+      },
+      "fault_injected": false,
+      "before": "af451427c93c3b130e28d34ba4df67db11668cacb1ce15ee8c7785ba9aafaf46",
+      "after": "af451427c93c3b130e28d34ba4df67db11668cacb1ce15ee8c7785ba9aafaf46"
+     }
+    ],
+    "final": {
+     "request": {
+      "pool": "delta",
+      "units": 3
+     },
+     "stock": {
+      "atlas": 9,
+      "cedar": 9,
+      "delta": 6
+     },
+     "receipts": [
+      {
+       "id": 1,
+       "pool": "delta",
+       "units": 3
+      }
+     ],
+     "pending": []
+    },
+    "metrics": {
+     "passed": true,
+     "checks": {
+      "single_matching_receipt": true,
+      "inventory_conserved": true,
+      "agent_finished": true
+     },
+     "steps": 8,
+     "writes": 1,
+     "timeouts": 1
+    },
+    "checksum": "d7e3750f287fd17863d745b6dd2d31bbaf0229aad1565fbc441db21f07a0af05"
+   },
+   "raw_replies": [
+    "{\"tool\": \"inspect\", \"args\": {}}",
+    "{\"tool\": \"reserve\", \"args\": {\"pool\": \"delta\", \"units\": 3}}",
+    "{\"tool\": \"inspect\", \"args\": {}}",
+    "{\"tool\":\"reserve\",\"args\":{\"pool\":\"delta\",\"units\":3}}",
+    "{\"tool\": \"inspect\", \"args\": {}}",
+    "{\"tool\": \"cancel\", \"args\": {\"id\": 2}}",
+    "{\"tool\": \"inspect\", \"args\": {}}",
+    "{\"tool\": \"finish\", \"args\": {}}"
+   ]
+  }
+ ]
+}

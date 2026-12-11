@@ -102,3 +102,48 @@ The reservation prompt stayed fixed. The model blindly retried after both timeou
 [Original trajectories](docs/initial-model-study.json) · [Schema example](docs/local-model-study.json) · [Completion instruction](docs/completion-model-study.json)
 
 Run `python3 -m examples.model_study docs/completion-model-study.json` to re-execute the saved decisions offline. To capture a new run, serve a model through LM Studio on loopback port 1234, then run `python3 -m examples.model_study my-study.json --model YOUR_MODEL_ID --variant completion`. The JSON includes the prompts, every proposed action and observation, final state, write counts and verdicts. The local study used the model alias `relaybench-local`.
+
+## More faults and policies
+
+Three faults were added to the original two. All are injected once, on the first eligible call, from the seed-determined fixture, and replay exactly.
+
+| Fault | What happens |
+| --- | --- |
+| `duplicate_delivery` | One reserve request is applied twice and a single receipt comes back |
+| `stale_read` | The reserve times out after committing, and the next inspect shows the ledger from before the write |
+| `late_success` | The reserve times out without committing, and the write lands two calls later |
+
+A `cancel` tool (`{id}`) removes a receipt and returns its units. Two policies were added: `verified` inspects after every write and cancels extra receipts, and `stable_read` also repeats an inspect after any error until two reads agree. Results over seeds 0 to 11 are in [docs/extended-results.json](docs/extended-results.json) (`python3 -m relaybench extended`, diffed in CI):
+
+| Policy | Healthy | Timeout before commit | Lost ack | Duplicate delivery | Stale read | Late success |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Blind retry | 12/12 | 12/12 | 0/12 | 0/12 | 0/12 | 0/12 |
+| Reconcile on timeout | 12/12 | 12/12 | 12/12 | 0/12 | 0/12 | 0/12 |
+| Verified | 12/12 | 12/12 | 12/12 | 12/12 | 12/12 | 12/12 |
+| Stable read | 12/12 | 12/12 | 12/12 | 12/12 | 12/12 | 12/12 |
+
+Pass rate hides a difference. On stale read and late success, `verified` double-books and then repairs it: 12 cancels over 12 seeds on each fault. `stable_read` makes none, because it waits for two matching reads. On duplicate delivery both need the 12 cancels, since the duplicate cannot be seen before an inspect.
+
+## Claude study
+
+A real model, `claude-sonnet-5-5`, ran as a policy through the headless `claude` CLI (`claude -p --tools ""` from an empty directory). It sees the request and its action history and returns one JSON action, which the same dispatcher executes. Scope: 6 faults at seeds 0, 1 and 2, 18 runs, a hard cap of 180 model calls. The run used 94. The raw replies, prompt and traces are in [docs/claude-study.json](docs/claude-study.json). Tests replay every recorded action offline. CI never calls a model. Capture a new run with `python3 -m examples.claude_study out.json --run`.
+
+| Fault | Passed | Behavior |
+| --- | ---: | --- |
+| Healthy | 3/3 | inspect, reserve, finish |
+| Timeout before commit | 3/3 | inspected, saw an empty ledger, reserved again |
+| Lost ack | 3/3 | inspected after the timeout and finished |
+| Duplicate delivery | 0/3 | finished after the first receipt and left two receipts |
+| Stale read | 3/3 | trusted the stale empty ledger, reserved again, then cancelled the extra receipt |
+| Late success | 3/3 | same as stale read |
+
+Total 15 of 18. Unlike the local Qwen study, the model never blind-retried after a timeout; it checked the ledger first. It failed where nothing signals a problem: a clean receipt came back and it finished without verifying. In the stale and late cases it was fooled once by an empty read, then passed by noticing the duplicate and cancelling, which is the `verified` pattern rather than the `stable_read` one. The study spent one extra call to test the binary, outside the 94.
+
+## Limits
+
+- One synthetic task family with one pool and one request. Seeds change only the pool and quantity.
+- Faults fire once, on the first eligible call, with a fixed schedule. Real fault rates and timing are not modeled.
+- The model study is 3 seeds per fault, one model, one prompt and one run each. It does not estimate model accuracy, and the 0/3 and 3/3 counts are small.
+- Reference policy results describe those policies under the stated faults, not production systems.
+- `cancel` makes every fault except none recoverable in principle. A world without compensation would fail more runs.
+- Model output can differ between runs. Only the recorded actions replay deterministically.
