@@ -1,6 +1,6 @@
 import unittest
 
-from relaybench.engine import ALL_FAULTS, EXTRA_FAULTS, execute, replay
+from relaybench.engine import ALL_FAULTS, EXTRA_FAULTS, MORE_FAULTS, compare_fault, execute, replay
 
 
 class ExtraFaultTests(unittest.TestCase):
@@ -18,4 +18,36 @@ class ExtraFaultTests(unittest.TestCase):
     def test_stable_read_needs_no_cancel(self):
         for fault in ALL_FAULTS:
             tools = [e["action"]["tool"] for e in execute(3, "stable_read", fault)["events"]]
-            self.assertEqual(tools.count("reserve") + tools.count("cancel"), {"before_commit": 2, "duplicate_delivery": 2}.get(fault, 1))
+            self.assertEqual(tools.count("reserve") + tools.count("cancel"), {"before_commit": 2, "duplicate_delivery": 2, "partial_write": 3, "second_lost_ack": 2}.get(fault, 1))
+
+
+class MoreFaultTests(unittest.TestCase):
+    PASSED = {"partial_write": {"blind_retry": 0, "reconcile": 0, "verified": 12, "stable_read": 12},
+              "second_lost_ack": {"blind_retry": 0, "reconcile": 12, "verified": 12, "stable_read": 12}}
+
+    def test_outcomes_replay_and_determinism(self):
+        for fault in MORE_FAULTS:
+            for policy, expected in self.PASSED[fault].items():
+                traces = [execute(seed, policy, fault) for seed in range(12)]
+                with self.subTest(fault=fault, policy=policy):
+                    self.assertEqual(sum(t["metrics"]["passed"] for t in traces), expected)
+                    self.assertTrue(all(replay(t)["verified"] for t in traces))
+                    self.assertEqual(traces, [execute(seed, policy, fault) for seed in range(12)])
+
+    def test_partial_write_commits_one_unit_short(self):
+        trace = execute(1, "reconcile", "partial_write")  # seed 1 requests 2 units
+        receipt = trace["final"]["receipts"][0]
+        self.assertEqual(receipt["units"], trace["initial"]["request"]["units"] - 1)
+        self.assertEqual(trace["events"][1]["observation"], {"error": "timeout"})
+        self.assertFalse(trace["metrics"]["passed"])
+
+    def test_second_lost_ack_fails_first_write_cleanly(self):
+        events = execute(2, "blind_retry", "second_lost_ack")["events"]
+        self.assertEqual([e["observation"].get("error") for e in events[1:3]], ["timeout", "timeout"])
+        # blind retry reserves three times; the first timeout wrote nothing, so two receipts exist
+        self.assertEqual(execute(2, "blind_retry", "second_lost_ack")["metrics"]["writes"], 2)
+
+    def test_compare_fault_accepts_new_faults(self):
+        trace = execute(4, "verified", "lost_ack")
+        for fault in MORE_FAULTS:
+            self.assertIn("metrics", compare_fault(trace, fault))

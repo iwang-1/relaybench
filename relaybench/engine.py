@@ -9,7 +9,9 @@ FAULTS = ("none", "before_commit", "lost_ack")
 POLICIES = ("reconcile", "blind_retry", "ollama")
 # Added after the original three faults; the committed baseline matrix still covers only FAULTS.
 EXTRA_FAULTS = ("duplicate_delivery", "stale_read", "late_success")
-ALL_FAULTS = FAULTS + EXTRA_FAULTS
+# partial_write commits a receipt one unit short; second_lost_ack fails the first write cleanly, then loses the second ack.
+MORE_FAULTS = ("partial_write", "second_lost_ack")
+ALL_FAULTS = FAULTS + EXTRA_FAULTS + MORE_FAULTS
 EXTRA_POLICIES = ("verified", "stable_read")
 MODEL_POLICIES = ("ollama", "external", "claude")
 
@@ -63,6 +65,11 @@ def dispatch(world, call, fault, injected):
     if units > world["stock"][pool]:
         return {"error": "insufficient_stock"}, False
     inject = fault != "none" and not injected
+    if fault == "second_lost_ack":  # attempt 1 times out before commit, attempt 2 commits and loses its ack
+        world["attempts"] = attempt = world.get("attempts", 0) + 1
+        if attempt == 1:
+            return {"error": "timeout"}, True
+        inject = attempt == 2
     if inject and fault == "before_commit":
         return {"error": "timeout"}, True
     if inject and fault == "late_success":  # times out now, commits two calls later
@@ -70,6 +77,9 @@ def dispatch(world, call, fault, injected):
         return {"error": "timeout"}, True
     if inject and fault == "stale_read":
         world["stale"] = {"stock": world["stock"].copy(), "receipts": deepcopy(world["receipts"])}
+    if inject and fault == "partial_write":  # the write lands with units - 1, then the ack is lost
+        commit(world, pool, units - 1)
+        return {"error": "timeout"}, True
     receipt = commit(world, pool, units)
     if inject and fault == "duplicate_delivery":  # the request is delivered twice, one response comes back
         commit(world, pool, units)
@@ -117,6 +127,9 @@ def careful(policy, request, history):
         return action("finish") if last.get("finished") else action("inspect")
     uncertain = any(o.get("error") for o in seen)
     stable = len(seen) > 1 and seen[-2] == last
+    wrong = [r for r in last["receipts"] if (r["pool"], r["units"]) != (request["pool"], request["units"])]
+    if wrong:  # a receipt that does not match the request, e.g. a partial write
+        return action("cancel", id=wrong[0]["id"])
     if len(last["receipts"]) > 1:
         return action("cancel", id=last["receipts"][-1]["id"])
     if policy == "stable_read" and uncertain and not stable:
