@@ -1,7 +1,7 @@
 import argparse
 import json
 
-from .engine import FAULTS, execute, replay
+from .engine import ALL_FAULTS, FAULTS, execute, replay
 from .server import server
 from .store import Store
 
@@ -15,7 +15,21 @@ def main():
     serve.add_argument("--model", help="installed Ollama model tag")
     matrix = commands.add_parser("matrix")
     matrix.add_argument("--seeds", type=int, default=12)
+    commands.add_parser("extended")
     args = parser.parse_args()
+    if args.command == "extended":
+        results = []
+        for policy in ("blind_retry", "reconcile", "verified", "stable_read"):
+            for fault in ALL_FAULTS:
+                traces = [execute(seed, policy, fault) for seed in range(12)]
+                calls = lambda tool: sum(e["action"]["tool"] == tool for t in traces for e in t["events"])
+                results.append(dict(policy=policy, fault=fault, runs=12,
+                                    passed=sum(t["metrics"]["passed"] for t in traces),
+                                    verified=sum(replay(t)["verified"] for t in traces),
+                                    steps=sum(t["metrics"]["steps"] for t in traces),
+                                    reserve_calls=calls("reserve"), cancel_calls=calls("cancel")))
+        print(json.dumps(results, indent=2))
+        return
     if args.command == "matrix":
         if not 1 <= args.seeds <= 10000:
             parser.error("--seeds must be between 1 and 10000")

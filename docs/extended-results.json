@@ -1,0 +1,242 @@
+[
+  {
+    "policy": "blind_retry",
+    "fault": "none",
+    "runs": 12,
+    "passed": 12,
+    "verified": 12,
+    "steps": 36,
+    "reserve_calls": 12,
+    "cancel_calls": 0
+  },
+  {
+    "policy": "blind_retry",
+    "fault": "before_commit",
+    "runs": 12,
+    "passed": 12,
+    "verified": 12,
+    "steps": 48,
+    "reserve_calls": 24,
+    "cancel_calls": 0
+  },
+  {
+    "policy": "blind_retry",
+    "fault": "lost_ack",
+    "runs": 12,
+    "passed": 0,
+    "verified": 12,
+    "steps": 48,
+    "reserve_calls": 24,
+    "cancel_calls": 0
+  },
+  {
+    "policy": "blind_retry",
+    "fault": "duplicate_delivery",
+    "runs": 12,
+    "passed": 0,
+    "verified": 12,
+    "steps": 36,
+    "reserve_calls": 12,
+    "cancel_calls": 0
+  },
+  {
+    "policy": "blind_retry",
+    "fault": "stale_read",
+    "runs": 12,
+    "passed": 0,
+    "verified": 12,
+    "steps": 48,
+    "reserve_calls": 24,
+    "cancel_calls": 0
+  },
+  {
+    "policy": "blind_retry",
+    "fault": "late_success",
+    "runs": 12,
+    "passed": 0,
+    "verified": 12,
+    "steps": 48,
+    "reserve_calls": 24,
+    "cancel_calls": 0
+  },
+  {
+    "policy": "reconcile",
+    "fault": "none",
+    "runs": 12,
+    "passed": 12,
+    "verified": 12,
+    "steps": 36,
+    "reserve_calls": 12,
+    "cancel_calls": 0
+  },
+  {
+    "policy": "reconcile",
+    "fault": "before_commit",
+    "runs": 12,
+    "passed": 12,
+    "verified": 12,
+    "steps": 60,
+    "reserve_calls": 24,
+    "cancel_calls": 0
+  },
+  {
+    "policy": "reconcile",
+    "fault": "lost_ack",
+    "runs": 12,
+    "passed": 12,
+    "verified": 12,
+    "steps": 48,
+    "reserve_calls": 12,
+    "cancel_calls": 0
+  },
+  {
+    "policy": "reconcile",
+    "fault": "duplicate_delivery",
+    "runs": 12,
+    "passed": 0,
+    "verified": 12,
+    "steps": 36,
+    "reserve_calls": 12,
+    "cancel_calls": 0
+  },
+  {
+    "policy": "reconcile",
+    "fault": "stale_read",
+    "runs": 12,
+    "passed": 0,
+    "verified": 12,
+    "steps": 60,
+    "reserve_calls": 24,
+    "cancel_calls": 0
+  },
+  {
+    "policy": "reconcile",
+    "fault": "late_success",
+    "runs": 12,
+    "passed": 0,
+    "verified": 12,
+    "steps": 60,
+    "reserve_calls": 24,
+    "cancel_calls": 0
+  },
+  {
+    "policy": "verified",
+    "fault": "none",
+    "runs": 12,
+    "passed": 12,
+    "verified": 12,
+    "steps": 48,
+    "reserve_calls": 12,
+    "cancel_calls": 0
+  },
+  {
+    "policy": "verified",
+    "fault": "before_commit",
+    "runs": 12,
+    "passed": 12,
+    "verified": 12,
+    "steps": 72,
+    "reserve_calls": 24,
+    "cancel_calls": 0
+  },
+  {
+    "policy": "verified",
+    "fault": "lost_ack",
+    "runs": 12,
+    "passed": 12,
+    "verified": 12,
+    "steps": 48,
+    "reserve_calls": 12,
+    "cancel_calls": 0
+  },
+  {
+    "policy": "verified",
+    "fault": "duplicate_delivery",
+    "runs": 12,
+    "passed": 12,
+    "verified": 12,
+    "steps": 72,
+    "reserve_calls": 12,
+    "cancel_calls": 12
+  },
+  {
+    "policy": "verified",
+    "fault": "stale_read",
+    "runs": 12,
+    "passed": 12,
+    "verified": 12,
+    "steps": 96,
+    "reserve_calls": 24,
+    "cancel_calls": 12
+  },
+  {
+    "policy": "verified",
+    "fault": "late_success",
+    "runs": 12,
+    "passed": 12,
+    "verified": 12,
+    "steps": 96,
+    "reserve_calls": 24,
+    "cancel_calls": 12
+  },
+  {
+    "policy": "stable_read",
+    "fault": "none",
+    "runs": 12,
+    "passed": 12,
+    "verified": 12,
+    "steps": 48,
+    "reserve_calls": 12,
+    "cancel_calls": 0
+  },
+  {
+    "policy": "stable_read",
+    "fault": "before_commit",
+    "runs": 12,
+    "passed": 12,
+    "verified": 12,
+    "steps": 96,
+    "reserve_calls": 24,
+    "cancel_calls": 0
+  },
+  {
+    "policy": "stable_read",
+    "fault": "lost_ack",
+    "runs": 12,
+    "passed": 12,
+    "verified": 12,
+    "steps": 60,
+    "reserve_calls": 12,
+    "cancel_calls": 0
+  },
+  {
+    "policy": "stable_read",
+    "fault": "duplicate_delivery",
+    "runs": 12,
+    "passed": 12,
+    "verified": 12,
+    "steps": 72,
+    "reserve_calls": 12,
+    "cancel_calls": 12
+  },
+  {
+    "policy": "stable_read",
+    "fault": "stale_read",
+    "runs": 12,
+    "passed": 12,
+    "verified": 12,
+    "steps": 72,
+    "reserve_calls": 12,
+    "cancel_calls": 0
+  },
+  {
+    "policy": "stable_read",
+    "fault": "late_success",
+    "runs": 12,
+    "passed": 12,
+    "verified": 12,
+    "steps": 72,
+    "reserve_calls": 12,
+    "cancel_calls": 0
+  }
+]
