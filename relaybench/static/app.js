@@ -6,8 +6,12 @@ const node = (tag, text, cls) => {
   if (cls) item.className = cls;
   return item;
 };
-const policies = {reconcile: "Reconcile on timeout", blind_retry: "Blind retry", ollama: "Local model"};
-const faults = {none: "No fault", before_commit: "Timeout before commit", lost_ack: "Lost acknowledgment"};
+const policies = {reconcile: "Reconcile on timeout", blind_retry: "Blind retry", verified: "Verified", stable_read: "Stable read", ollama: "Local model"};
+const pairs = {reconcile: "blind_retry", blind_retry: "reconcile", verified: "stable_read", stable_read: "verified"};
+const faults = {lost_ack: "Lost acknowledgment", before_commit: "Timeout before commit", none: "No fault",
+  duplicate_delivery: "Duplicate delivery", stale_read: "Stale read", late_success: "Late success",
+  partial_write: "Partial write", second_lost_ack: "Second-step lost acknowledgment"};
+const options = (map, skip) => Object.entries(map).filter(([key]) => !skip.includes(key)).map(([key, label]) => new Option(label, key));
 const checks = {single_matching_receipt: "Exactly one matching receipt", inventory_conserved: "Expected inventory in every pool", agent_finished: "Agent signaled completion"};
 let active, inspected, busy = false;
 
@@ -23,9 +27,7 @@ function show(id, trace) {
   active = id;
   inspected = trace;
   el("outcomes").textContent = "";
-  el("alternate").replaceChildren(...Object.entries(faults)
-    .filter(([key]) => key !== trace.fault)
-    .map(([key, label]) => new Option(label, key)));
+  el("alternate").replaceChildren(...options(faults, [trace.fault]));
   el("alternate").value = trace.fault === "before_commit" ? "lost_ack" : "before_commit";
   el("comparison").textContent = "";
   const {metrics, initial, events} = trace;
@@ -34,6 +36,7 @@ function show(id, trace) {
   el("status").className = "pill " + (metrics.passed ? "pass" : "fail");
   el("context").textContent = faults[trace.fault] + " · Seed " + trace.seed + " · Reserve " + initial.request.units + " from " + initial.request.pool;
   for (const key of ["steps", "writes", "timeouts"]) el(key).textContent = metrics[key];
+  el("cancels").textContent = events.filter(event => event.action?.tool === "cancel").length;
   el("events").replaceChildren(...events.map(event => {
     const detail = node("details", "");
     const summary = node("summary", "");
@@ -54,7 +57,7 @@ async function guarded(fn) {
   el("alternate").disabled = true;
   el("run").disabled = el("replay").disabled = el("compare").disabled = el("branch").disabled = true;
   try { await fn(); } catch (error) { el("error").textContent = error.message; }
-  finally { busy = false; el("alternate").disabled = false; el("run").disabled = false; el("branch").disabled = el("replay").disabled = !active; el("compare").disabled = !active || inspected.policy === "ollama"; }
+  finally { busy = false; el("alternate").disabled = false; el("run").disabled = false; el("branch").disabled = el("replay").disabled = !active; el("compare").disabled = !active || !pairs[inspected.policy]; }
 }
 
 async function historyList(selectLatest = false) {
@@ -79,7 +82,7 @@ el("config").onsubmit = event => {
   });
 };
 el("compare").onclick = () => guarded(async () => {
-  const policy = inspected.policy === "reconcile" ? "blind_retry" : "reconcile";
+  const policy = pairs[inspected.policy];
   const {trace} = await api("/api/runs", {seed: inspected.seed, fault: inspected.fault, policy});
   const count = Math.max(trace.events.length, inspected.events.length);
   let difference = "Identical tool decisions.";
@@ -108,6 +111,8 @@ el("replay").onclick = () => guarded(async () => {
   const result = await api("/api/runs/" + active + "/replay", {});
   el("result").textContent = result.verified ? "Verified all " + result.steps + " transitions · SHA-256 " + result.checksum.slice(0,12) : "First divergence at " + result.divergence;
 });
+el("policy").replaceChildren(...options(policies, ["ollama"]));
+el("fault").replaceChildren(...options(faults, []));
 guarded(async () => {
   const config = await api("/api/config");
   if (config.model) el("policy").add(new Option("Local · " + config.model, "ollama"));
