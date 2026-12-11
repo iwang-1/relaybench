@@ -26,3 +26,10 @@ class ClaudeStudyTests(unittest.TestCase):
         report["calls"] += 1
         with self.assertRaises(ValueError):
             verify_claude(report)
+
+
+    def test_extra_claude_study_replays_offline(self):
+        from examples.claude_study import verify as verify_claude
+        report = json.loads((Path(__file__).resolve().parents[1] / "docs" / "claude-study-extra.json").read_text())
+        self.assertEqual((len(report["runs"]), report["budget"]), (6, 120))
+        verify_claude(report)
