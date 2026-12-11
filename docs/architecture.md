@@ -15,6 +15,10 @@ A run owns an inventory, one request and an initially empty receipt ledger. Vers
 
 The first valid reservation attempt either returns a receipt, times out before inventory changes, or times out after the ledger changes. Both timeouts have identical agent-visible payloads. Injection markers and state hashes are inspector-only evidence. A retry is a new write, and the tool intentionally has no idempotency key. Inspecting the ledger resolves the ambiguity in this single-request world. Concurrent writers and eventually consistent reads would require a different task specification.
 
+## Additional faults and the cancel tool
+
+Three faults were added after the original two, each injected once on the first eligible call and recorded like the others. `duplicate_delivery` applies one reserve request twice and returns a single receipt. `stale_read` times out after the commit, and the next inspect returns the ledger from before the write. `late_success` times out without a commit and applies the write two calls later. A `cancel` tool with `{id}` removes a receipt and returns its units, so a policy can repair a duplicate. The original three faults and their committed results are unchanged. `python3 -m relaybench extended` writes `docs/extended-results.json` for all faults and four deterministic policies, and CI diffs it.
+
 ## Boundaries and persistence
 
 Policies can request only inspect, reserve and finish. Each run gets private in-memory state and ten action slots. Invalid actions consume a slot. The local model receives JSON data and can never select a network destination or execute code through a tool. Only the optional adapter contacts a fixed loopback model endpoint. The Python policy interface is for trusted in-process adapters.
