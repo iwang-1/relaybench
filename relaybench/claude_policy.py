@@ -20,7 +20,8 @@ def claude_bin():
     if found:
         return found
     root = Path.home() / "Library/Application Support/Claude/claude-code"
-    return str(max(root.glob("*/claude*"), key=lambda p: [int(x) if x.isdigit() else 0 for x in p.parent.name.split(".")]))
+    found = root.glob("*/*/claude.app/Contents/MacOS/claude")
+    return str(max(found, key=lambda p: [int(x) for x in p.parents[4].name.split(".") if x.isdigit()]))
 
 
 def ask(model, system, user):
