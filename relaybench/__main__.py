@@ -27,7 +27,9 @@ def main():
                                     passed=sum(t["metrics"]["passed"] for t in traces),
                                     verified=sum(replay(t)["verified"] for t in traces),
                                     steps=sum(t["metrics"]["steps"] for t in traces),
-                                    reserve_calls=calls("reserve"), cancel_calls=calls("cancel")))
+                                    reserve_calls=calls("reserve"), cancel_calls=calls("cancel"),
+                                    # one reserve per run is required; the rest, plus every cancel, is repair cost
+                                    extra_reserve_calls=calls("reserve") - 12, repair_calls=calls("reserve") - 12 + calls("cancel")))
         print(json.dumps(results, indent=2))
         return
     if args.command == "matrix":

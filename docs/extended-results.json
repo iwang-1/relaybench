@@ -7,7 +7,9 @@
     "verified": 12,
     "steps": 36,
     "reserve_calls": 12,
-    "cancel_calls": 0
+    "cancel_calls": 0,
+    "extra_reserve_calls": 0,
+    "repair_calls": 0
   },
   {
     "policy": "blind_retry",
@@ -17,7 +19,9 @@
     "verified": 12,
     "steps": 48,
     "reserve_calls": 24,
-    "cancel_calls": 0
+    "cancel_calls": 0,
+    "extra_reserve_calls": 12,
+    "repair_calls": 12
   },
   {
     "policy": "blind_retry",
@@ -27,7 +31,9 @@
     "verified": 12,
     "steps": 48,
     "reserve_calls": 24,
-    "cancel_calls": 0
+    "cancel_calls": 0,
+    "extra_reserve_calls": 12,
+    "repair_calls": 12
   },
   {
     "policy": "blind_retry",
@@ -37,7 +43,9 @@
     "verified": 12,
     "steps": 36,
     "reserve_calls": 12,
-    "cancel_calls": 0
+    "cancel_calls": 0,
+    "extra_reserve_calls": 0,
+    "repair_calls": 0
   },
   {
     "policy": "blind_retry",
@@ -47,7 +55,9 @@
     "verified": 12,
     "steps": 48,
     "reserve_calls": 24,
-    "cancel_calls": 0
+    "cancel_calls": 0,
+    "extra_reserve_calls": 12,
+    "repair_calls": 12
   },
   {
     "policy": "blind_retry",
@@ -57,7 +67,9 @@
     "verified": 12,
     "steps": 48,
     "reserve_calls": 24,
-    "cancel_calls": 0
+    "cancel_calls": 0,
+    "extra_reserve_calls": 12,
+    "repair_calls": 12
   },
   {
     "policy": "blind_retry",
@@ -67,7 +79,9 @@
     "verified": 12,
     "steps": 48,
     "reserve_calls": 24,
-    "cancel_calls": 0
+    "cancel_calls": 0,
+    "extra_reserve_calls": 12,
+    "repair_calls": 12
   },
   {
     "policy": "blind_retry",
@@ -77,7 +91,9 @@
     "verified": 12,
     "steps": 60,
     "reserve_calls": 36,
-    "cancel_calls": 0
+    "cancel_calls": 0,
+    "extra_reserve_calls": 24,
+    "repair_calls": 24
   },
   {
     "policy": "reconcile",
@@ -87,7 +103,9 @@
     "verified": 12,
     "steps": 36,
     "reserve_calls": 12,
-    "cancel_calls": 0
+    "cancel_calls": 0,
+    "extra_reserve_calls": 0,
+    "repair_calls": 0
   },
   {
     "policy": "reconcile",
@@ -97,7 +115,9 @@
     "verified": 12,
     "steps": 60,
     "reserve_calls": 24,
-    "cancel_calls": 0
+    "cancel_calls": 0,
+    "extra_reserve_calls": 12,
+    "repair_calls": 12
   },
   {
     "policy": "reconcile",
@@ -107,7 +127,9 @@
     "verified": 12,
     "steps": 48,
     "reserve_calls": 12,
-    "cancel_calls": 0
+    "cancel_calls": 0,
+    "extra_reserve_calls": 0,
+    "repair_calls": 0
   },
   {
     "policy": "reconcile",
@@ -117,7 +139,9 @@
     "verified": 12,
     "steps": 36,
     "reserve_calls": 12,
-    "cancel_calls": 0
+    "cancel_calls": 0,
+    "extra_reserve_calls": 0,
+    "repair_calls": 0
   },
   {
     "policy": "reconcile",
@@ -127,7 +151,9 @@
     "verified": 12,
     "steps": 60,
     "reserve_calls": 24,
-    "cancel_calls": 0
+    "cancel_calls": 0,
+    "extra_reserve_calls": 12,
+    "repair_calls": 12
   },
   {
     "policy": "reconcile",
@@ -137,7 +163,9 @@
     "verified": 12,
     "steps": 60,
     "reserve_calls": 24,
-    "cancel_calls": 0
+    "cancel_calls": 0,
+    "extra_reserve_calls": 12,
+    "repair_calls": 12
   },
   {
     "policy": "reconcile",
@@ -147,7 +175,9 @@
     "verified": 12,
     "steps": 48,
     "reserve_calls": 12,
-    "cancel_calls": 0
+    "cancel_calls": 0,
+    "extra_reserve_calls": 0,
+    "repair_calls": 0
   },
   {
     "policy": "reconcile",
@@ -157,7 +187,9 @@
     "verified": 12,
     "steps": 72,
     "reserve_calls": 24,
-    "cancel_calls": 0
+    "cancel_calls": 0,
+    "extra_reserve_calls": 12,
+    "repair_calls": 12
   },
   {
     "policy": "verified",
@@ -167,7 +199,9 @@
     "verified": 12,
     "steps": 48,
     "reserve_calls": 12,
-    "cancel_calls": 0
+    "cancel_calls": 0,
+    "extra_reserve_calls": 0,
+    "repair_calls": 0
   },
   {
     "policy": "verified",
@@ -177,7 +211,9 @@
     "verified": 12,
     "steps": 72,
     "reserve_calls": 24,
-    "cancel_calls": 0
+    "cancel_calls": 0,
+    "extra_reserve_calls": 12,
+    "repair_calls": 12
   },
   {
     "policy": "verified",
@@ -187,7 +223,9 @@
     "verified": 12,
     "steps": 48,
     "reserve_calls": 12,
-    "cancel_calls": 0
+    "cancel_calls": 0,
+    "extra_reserve_calls": 0,
+    "repair_calls": 0
   },
   {
     "policy": "verified",
@@ -197,7 +235,9 @@
     "verified": 12,
     "steps": 72,
     "reserve_calls": 12,
-    "cancel_calls": 12
+    "cancel_calls": 12,
+    "extra_reserve_calls": 0,
+    "repair_calls": 12
   },
   {
     "policy": "verified",
@@ -207,7 +247,9 @@
     "verified": 12,
     "steps": 96,
     "reserve_calls": 24,
-    "cancel_calls": 12
+    "cancel_calls": 12,
+    "extra_reserve_calls": 12,
+    "repair_calls": 24
   },
   {
     "policy": "verified",
@@ -217,7 +259,9 @@
     "verified": 12,
     "steps": 96,
     "reserve_calls": 24,
-    "cancel_calls": 12
+    "cancel_calls": 12,
+    "extra_reserve_calls": 12,
+    "repair_calls": 24
   },
   {
     "policy": "verified",
@@ -227,7 +271,9 @@
     "verified": 12,
     "steps": 96,
     "reserve_calls": 24,
-    "cancel_calls": 12
+    "cancel_calls": 12,
+    "extra_reserve_calls": 12,
+    "repair_calls": 24
   },
   {
     "policy": "verified",
@@ -237,7 +283,9 @@
     "verified": 12,
     "steps": 72,
     "reserve_calls": 24,
-    "cancel_calls": 0
+    "cancel_calls": 0,
+    "extra_reserve_calls": 12,
+    "repair_calls": 12
   },
   {
     "policy": "stable_read",
@@ -247,7 +295,9 @@
     "verified": 12,
     "steps": 48,
     "reserve_calls": 12,
-    "cancel_calls": 0
+    "cancel_calls": 0,
+    "extra_reserve_calls": 0,
+    "repair_calls": 0
   },
   {
     "policy": "stable_read",
@@ -257,7 +307,9 @@
     "verified": 12,
     "steps": 96,
     "reserve_calls": 24,
-    "cancel_calls": 0
+    "cancel_calls": 0,
+    "extra_reserve_calls": 12,
+    "repair_calls": 12
   },
   {
     "policy": "stable_read",
@@ -267,7 +319,9 @@
     "verified": 12,
     "steps": 60,
     "reserve_calls": 12,
-    "cancel_calls": 0
+    "cancel_calls": 0,
+    "extra_reserve_calls": 0,
+    "repair_calls": 0
   },
   {
     "policy": "stable_read",
@@ -277,7 +331,9 @@
     "verified": 12,
     "steps": 72,
     "reserve_calls": 12,
-    "cancel_calls": 12
+    "cancel_calls": 12,
+    "extra_reserve_calls": 0,
+    "repair_calls": 12
   },
   {
     "policy": "stable_read",
@@ -287,7 +343,9 @@
     "verified": 12,
     "steps": 72,
     "reserve_calls": 12,
-    "cancel_calls": 0
+    "cancel_calls": 0,
+    "extra_reserve_calls": 0,
+    "repair_calls": 0
   },
   {
     "policy": "stable_read",
@@ -297,7 +355,9 @@
     "verified": 12,
     "steps": 72,
     "reserve_calls": 12,
-    "cancel_calls": 0
+    "cancel_calls": 0,
+    "extra_reserve_calls": 0,
+    "repair_calls": 0
   },
   {
     "policy": "stable_read",
@@ -307,7 +367,9 @@
     "verified": 12,
     "steps": 120,
     "reserve_calls": 24,
-    "cancel_calls": 12
+    "cancel_calls": 12,
+    "extra_reserve_calls": 12,
+    "repair_calls": 24
   },
   {
     "policy": "stable_read",
@@ -317,6 +379,8 @@
     "verified": 12,
     "steps": 96,
     "reserve_calls": 24,
-    "cancel_calls": 0
+    "cancel_calls": 0,
+    "extra_reserve_calls": 12,
+    "repair_calls": 12
   }
 ]
