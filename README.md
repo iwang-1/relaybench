@@ -4,11 +4,29 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/) [![dependencies: standard library only](https://img.shields.io/badge/dependencies-stdlib_only-brightgreen)](#)
 
-RelayBench is an execution and evaluation lab for tool-using agents. A reservation tool times out. Did the write happen? Agents get the same inventory, request and fault, and the harness records every tool call, hashes every state transition and replays the run offline. It has a deterministic fault injector with eight fault modes, four reference policies, a real-model study, a browser run inspector, an HTTP API and a SQLite run store, all in the Python standard library.
+A reservation tool times out. Did it book anything? RelayBench records how an agent responds, verifies each decision offline and shows what would remain in the ledger if the agent stopped midway through recovery.
 
-Implemented scope: one synthetic task family (reserve N units from one pool, exactly once), seeded fixtures, a capability dispatcher with `inspect`, `reserve`, `cancel` and `finish`, fault injection on the first eligible call, an evaluator, and a replay verifier. This is an evaluation harness with committed evidence, not a model benchmark or a production system.
+Two policies both finish **96 of 96** runs correctly. Stop them between calls, though, and one risks leaving a double booking in **36 runs**, the other in **12**. [Explore the experiment](#what-if-the-agent-stops-midway) or [start the lab](#quickstart). The browser, SQLite store and reference policies run on Python 3.11+ with no packages to install.
 
-## Results at a glance
+![A successful run whose fourth and fifth steps would leave two reservations if the agent stopped there](docs/interruptions.png)
+
+## What if the agent stops midway?
+
+Choose **Verified**, **Late success**, seed **42** and run the experiment. The first write times out on step 2. Select that step in the timeline. The ledger looks empty, yet the delayed write will complete. A retry on step 4 leaves two receipts. Only a cancellation at step 6 brings the ledger back to one.
+
+The analysis verifies each trace, stops after every call in turn, and lets pending writes settle without further agent actions. Across the four policies that gives **2,028 stopping points in 384 reference runs**. Running it over the saved model study adds 134 stopping points without making another model call.
+
+| Policy | Completed correctly | Passing runs with a stop that leaves multiple receipts | Stops with multiple receipts / all stops |
+| --- | ---: | ---: | ---: |
+| Verified | 96 / 96 | 36 | 72 / 600 |
+| Stable read | 96 / 96 | 12 | 24 / 636 |
+| Recorded Claude decisions | 21 / 24 | 6 | 18 / 134 |
+
+Stable read waits for two matching observations after a timeout. The extra read avoids a premature retry on stale reads and late successes. Both policies still need to repair a duplicate delivery. The recorded model had three additional failures from duplicate delivery, separate from the six passes that depended on later repairs.
+
+These are counts under fixed schedules. Longer runs contribute more stopping points. A stop includes the final call and tests the ledger only, independent of the agent's finish signal. [Reference results](docs/interruption-results.json) · [Recorded decisions](docs/interruption-study.json) · [Method](docs/architecture.md#interruption-analysis)
+
+## Reference policies and model runs
 
 - **The core bug.** When a tool times out after its write committed, blind retry double-books in **12 of 12** seeds and reconcile-first passes **12 of 12**.
 - **Eight faults, four policies, 32 cells.** 12 seeds each, 384 reference-policy runs in [docs/extended-results.json](docs/extended-results.json). Every trajectory replays exactly from its saved actions. CI regenerates the file and diffs it.
@@ -27,8 +45,6 @@ Pass counts are out of 12 seeds. Repair calls are the reserve calls beyond the o
 | Stable read | 12 / 0 | 12 / 12 | 12 / 0 | 12 / 12 | 12 / 0 | 12 / 0 | 12 / 24 | 12 / 12 |
 
 These counts describe reference policies under a fixed fault schedule. They do not estimate model accuracy or production fault rates. A 0 repair count with a 0 pass count (blind retry on duplicate delivery) means the policy finished without noticing anything wrong.
-
-![Run inspector showing a verified policy repairing a partial write: inspect, reserve, timeout, inspect, cancel, inspect, reserve, inspect, finish](docs/ui-extended.png)
 
 ## The faults
 
@@ -78,17 +94,19 @@ Open [the local execution lab](http://127.0.0.1:8765). The defaults (**Reconcile
 
 ## Correctness evidence
 
-Everything below regenerates from the repository and CI diffs it on Python 3.11, 3.12 and 3.13.
+These commands run offline. CI checks the saved results on Python 3.11, 3.12 and 3.13.
 
 ```sh
 python3 -m relaybench matrix --seeds 12 | diff - docs/baseline-results.json
 python3 -m relaybench extended | diff - docs/extended-results.json
+python3 -m relaybench interruptions | diff - docs/interruption-results.json
+python3 -m relaybench interruptions --study docs/claude-study.json docs/claude-study-extra.json | diff - docs/interruption-study.json
 python3 -m examples.lost_ack | diff - examples/lost_ack.json
 python3 -m examples.claude_study docs/claude-study.json
 python3 -m examples.claude_study docs/claude-study-extra.json
 ```
 
-The first command is the original 72 trajectories (reconcile 12/12 and blind retry 0/12 on lost ack). The second covers all eight faults and four policies, and every trajectory must verify on replay. The last two re-execute every recorded real-model action offline and never contact a model. Unit tests cover fault boundaries, denied capabilities, policy isolation, replay divergence, the step budget, the model adapter contract and the HTTP API.
+The first command is the original 72 trajectories (reconcile 12/12 and blind retry 0/12 on lost ack). The second covers all eight faults and four policies, and every trajectory must verify on replay. The interruption commands cover reference and archived model runs. The last two re-execute every recorded real-model action offline and never contact a model. Unit tests cover fault boundaries, denied capabilities, policy isolation, replay divergence, the step budget, the model adapter contract and the HTTP API.
 
 ## See the failure on GitHub
 
@@ -101,7 +119,7 @@ The request is for **one unit from delta**. On step 2 the tool records the reser
 
 [Inspect the recorded actions, receipts and replay digests](examples/lost_ack.json). To regenerate this pair, run `python3 -m examples.lost_ack` from the repository root.
 
-![Run inspector showing a lost acknowledgment, four tool calls, one committed write and a verified replay](docs/demo.png)
+[See the lost acknowledgment in the browser inspector](docs/demo.png)
 
 ## Using the browser inspector
 
@@ -180,6 +198,7 @@ Choose the local model from the policy selector. On each turn it receives the re
 | GET | /api/runs | Latest 50 completed runs, newest first |
 | GET | /api/runs/{id} | Persisted actions, observations, final state and metrics |
 | POST | /api/runs/{id}/compare-fault | Send `{"fault":"before_commit"}` to compare state and observation divergence with recorded actions held fixed |
+| POST | /api/runs/{id}/interruptions | Send `{}` for the immediate and settled ledger after each call |
 | POST | /api/runs/{id}/replay | Verified digest or first divergence |
 
 ```sh
@@ -205,7 +224,8 @@ Runs are stored in `.relaybench/runs.sqlite3`. Use `--db PATH` to isolate a sess
 | Path | Responsibility |
 | --- | --- |
 | `relaybench/engine.py` | World, fixtures, dispatcher, fault injectors, reference policies, evaluator, replay verifier |
-| `relaybench/__main__.py` | CLI: `serve`, `matrix`, `extended` |
+| `relaybench/interruptions.py` | Per-step interruption analysis and offline policy summaries |
+| `relaybench/__main__.py` | CLI for `serve`, `matrix`, `extended` and `interruptions` |
 | `relaybench/server.py`, `store.py` | Loopback HTTP API and SQLite run store |
 | `relaybench/model.py`, `claude_policy.py` | Local Ollama adapter and headless Claude policy |
 | `relaybench/static/` | Browser run inspector (plain HTML, CSS, JS) |

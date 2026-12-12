@@ -185,6 +185,10 @@ def replay(trace):
         return {"verified": False, "divergence": at}
     if trace["version"] != VERSION:
         return mismatch("version")
+    if trace["fault"] not in ALL_FAULTS:
+        return mismatch("fault")
+    if trace["policy"] not in (*POLICIES, *EXTRA_POLICIES, *MODEL_POLICIES):
+        return mismatch("policy")
     initial = fixture(trace["seed"])
     if initial != trace["initial"]:
         return mismatch("fixture")

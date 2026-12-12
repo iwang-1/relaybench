@@ -1,9 +1,20 @@
 import argparse
 import json
+from pathlib import Path
 
 from .engine import ALL_FAULTS, FAULTS, execute, replay
+from .interruptions import reference_traces, summarize
 from .server import server
 from .store import Store
+
+
+def read_studies(paths):
+    for path in paths:
+        study = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(study["runs"], list) or not study["runs"]:
+            raise ValueError(f"{path} needs a non-empty runs array")
+        for run in study["runs"]:
+            yield run["trace"]
 
 
 def main():
@@ -16,7 +27,21 @@ def main():
     matrix = commands.add_parser("matrix")
     matrix.add_argument("--seeds", type=int, default=12)
     commands.add_parser("extended")
+    cuts = commands.add_parser("interruptions", help="stop after each call and settle pending writes")
+    inputs = cuts.add_mutually_exclusive_group()
+    inputs.add_argument("--seeds", type=int, default=12, help="reference seeds per policy and fault")
+    inputs.add_argument("--study", type=Path, nargs="+",
+                        help="offline study JSON files containing runs with traces")
     args = parser.parse_args()
+    if args.command == "interruptions":
+        if not 1 <= args.seeds <= 10000:
+            parser.error("--seeds must be between 1 and 10000")
+        try:
+            traces = read_studies(args.study) if args.study else reference_traces(args.seeds)
+            print(json.dumps(summarize(traces), indent=2))
+        except (OSError, ValueError, TypeError, KeyError, AttributeError) as exc:
+            parser.error(f"invalid study: {exc}")
+        return
     if args.command == "extended":
         results = []
         for policy in ("blind_retry", "reconcile", "verified", "stable_read"):

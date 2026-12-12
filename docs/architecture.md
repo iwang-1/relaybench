@@ -19,6 +19,25 @@ The first valid reservation attempt either returns a receipt, times out before i
 
 Five faults were added after the original two, each injected once on the first eligible call and recorded like the others. `duplicate_delivery` applies one reserve request twice and returns a single receipt. `stale_read` times out after the commit, and the next inspect returns the ledger from before the write. `late_success` times out without a commit and applies the write two calls later. Two more followed. `partial_write` commits a receipt one unit short of the request and then times out. `second_lost_ack` times out the first reserve without committing, then commits the second and times out. It counts reserve attempts in the world (an `attempts` key that appears only under this fault), so replay and fault comparison reproduce it. A `cancel` tool with `{id}` removes a receipt and returns its units, so a policy can repair a duplicate. `verified` and `stable_read` also cancel a receipt that does not match the request. The original three faults and their committed results are unchanged. `python3 -m relaybench extended` writes `docs/extended-results.json` for all faults and four deterministic policies, with `extra_reserve_calls` and `repair_calls` per cell, and CI diffs it. The real-model studies in `docs/claude-study.json` and `docs/claude-study-extra.json` are replayed offline by the tests.
 
+## Interruption analysis
+
+For a verified trajectory with *n* calls, replay it in order and fork a private copy of the world after each of its *n* events, including the final event. On each fork stop making decisions. Advance only the pending-write clock until the queue drains. The original trajectory and the policy's observation history stay untouched. The trace schema and existing checksums are unchanged.
+
+Each stopping point records both the immediate and settled state. The outcomes are mutually exclusive.
+
+| Outcome | Settled ledger |
+| --- | --- |
+| `empty` | No receipt |
+| `exact` | One receipt with the requested pool and units, and exactly the expected stock in every pool |
+| `multiple` | More than one receipt, regardless of quantities |
+| `mismatched` | One receipt that fails the quantity, pool or stock checks |
+
+Receipt IDs and the finish signal have no role in this side-effect check. A zero-unit receipt counts as mismatched. If a write has two ticks left when the agent stops, we advance two logical ticks on that fork. This models a service that finishes work after a client disappears. It assumes no competing writes or real-time deadlines.
+
+`passed_with_multiple` counts a passing run once if any settled prefix has multiple receipts. `multiple` counts individual stopping points across **all** runs. `changed_after_stop` counts stops where settlement changes the reported snapshot. A run can contribute to both statistics. No distribution over interruption times is assumed.
+
+The CLI reads one or more saved study files with a `runs` array containing `trace` objects, groups by policy, model and fault, and refuses diverged traces. The HTTP endpoint analyzes one stored trace and returns its checksum with the per-step results. No new runs are persisted.
+
 ## Boundaries and persistence
 
 Policies can request only inspect, reserve, cancel and finish. Each run gets private in-memory state and ten action slots. Invalid actions consume a slot. The local model receives JSON data and can never select a network destination or execute code through a tool. Only the optional adapter contacts a fixed loopback model endpoint. The Python policy interface is for trusted in-process adapters.
@@ -31,4 +50,4 @@ SHA-256 covers canonical JSON with sorted keys and compact separators. IDs and t
 
 ## Verification
 
-Unit tests exercise both fault boundaries, denied capabilities, policy isolation, replay divergence, budget exhaustion and the model adapter contract. Integration tests exercise HTTP validation, persistence, replay and concurrent database writes. CI runs the suite on Python 3.11–3.13. For the optional browser smoke test, make Playwright available to Node, install its Chromium browser, start a fresh demo server and run `node docs/browser-demo.cjs`. The script checks the paired comparison, replay, trace expansion and mobile width, then saves the desktop capture.
+Unit tests exercise both fault boundaries, denied capabilities, policy isolation, replay divergence, budget exhaustion and the model adapter contract. Integration tests exercise HTTP validation, persistence, replay and concurrent database writes. CI runs the suite on Python 3.11–3.13. For the optional browser smoke test, make Playwright available to Node, install its Chromium browser, start a fresh demo server and run `node docs/browser-demo.cjs`. The script checks the paired comparison, replay, trace expansion and mobile width, then saves the desktop capture. Set `RELAYBENCH_INTERRUPTIONS` and `RELAYBENCH_MOBILE` to optional paths for the late-success timeline and its mobile view.

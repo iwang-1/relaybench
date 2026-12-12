@@ -55,6 +55,16 @@ class ApiTests(unittest.TestCase):
         self.assertTrue(self.request("POST", path + "/replay", {})[1]["verified"])
         self.assertEqual(self.request("GET", "/api/runs")[1][0]["id"], run["id"])
 
+    def test_interruption_analysis_does_not_create_runs(self):
+        _, run = self.request("POST", "/api/runs", dict(seed=1, policy="verified", fault="late_success"))
+        path = "/api/runs/" + run["id"] + "/interruptions"
+        status, report = self.request("POST", path, {})
+        self.assertEqual(status, 200)
+        self.assertEqual(report["source_checksum"], run["trace"]["checksum"])
+        self.assertEqual(report["cuts"][3]["settled"]["outcome"], "multiple")
+        self.assertEqual(self.request("POST", path, {"extra": 1})[0], 400)
+        self.assertEqual(len(self.request("GET", "/api/runs")[1]), 1)
+
     def test_rejected_requests_do_not_create_runs(self):
         for data in ({}, [], dict(seed=True, policy="reconcile", fault="none"),
                      dict(seed=0, policy="ollama", fault="none")):

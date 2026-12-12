@@ -23,7 +23,45 @@ async function api(path, data) {
   return value;
 }
 
-function show(id, trace) {
+const ledgerLabels = {empty: "Empty", exact: "Exact", multiple: "Multiple", mismatched: "Wrong"};
+function timeline(report, trace) {
+  const {cuts} = report;
+  const exact = cuts.filter(cut => cut.settled.outcome === "exact").length;
+  el("cut-count").textContent = exact + " / " + cuts.length + " exact";
+  function select(index) {
+    const cut = cuts[index];
+    const tool = trace.events[index].action?.tool || "invalid call";
+    const {outcome, receipts, units} = cut.settled;
+    const duration = cut.ticks === 1 ? "1 tick" : cut.ticks + " ticks";
+    const message = {
+      empty: "No reservation remains.",
+      exact: "One receipt matches the request.",
+      multiple: receipts + " receipts remain for " + units + (units === 1 ? " unit." : " units."),
+      mismatched: "One receipt remains, but it does not match the request and expected stock."
+    }[outcome];
+    const detail = el("cut-explanation");
+    detail.replaceChildren(node("b", "Step " + cut.step + " · " + tool + "  "));
+    if (cut.ticks) detail.append(ledgerLabels[cut.at_stop.outcome] + " at stop. After " + duration + " of settlement, ");
+    detail.append(cut.ticks ? message[0].toLowerCase() + message.slice(1) : message);
+    Array.from(el("timeline").children).forEach((button, i) =>
+      button.setAttribute("aria-pressed", String(i === index)));
+  }
+  el("timeline").replaceChildren(...cuts.map((cut, index) => {
+    const label = ledgerLabels[cut.settled.outcome];
+    const button = node("button", "", "cut " + cut.settled.outcome);
+    button.setAttribute("aria-label", "Stop after step " + cut.step + " · " + label);
+    button.append(node("small", String(cut.step).padStart(2, "0")), node("span", label));
+    button.onclick = () => select(index);
+    return button;
+  }));
+  const interesting = cuts.find(c => ["multiple", "mismatched"].includes(c.settled.outcome))
+    || cuts.find(c => c.ticks) || cuts.find(c => c.settled.outcome === "exact") || cuts[0];
+  select(interesting.step - 1);
+  el("interruptions").hidden = false;
+}
+
+async function show(id, trace, scroll = true) {
+  el("interruptions").hidden = true;
   active = id;
   inspected = trace;
   el("outcomes").textContent = "";
@@ -48,6 +86,9 @@ function show(id, trace) {
   }));
   el("checks").replaceChildren(...Object.entries(metrics.checks).map(([k,v]) => node("p", (v ? "✓  " : "×  ") + checks[k], v ? "pass" : "fail")));
   el("result").textContent = "";
+  const report = await api("/api/runs/" + id + "/interruptions", {});
+  if (report.source_checksum === trace.checksum) timeline(report, trace);
+  if (scroll && matchMedia("(max-width: 740px)").matches) el("name").scrollIntoView({block: "start"});
 }
 
 async function guarded(fn) {
@@ -62,12 +103,12 @@ async function guarded(fn) {
 
 async function historyList(selectLatest = false) {
   const runs = await api("/api/runs");
-  if (selectLatest && runs.length) show(runs[0].id, await api("/api/runs/" + runs[0].id));
+  if (selectLatest && runs.length) await show(runs[0].id, await api("/api/runs/" + runs[0].id), false);
   el("history").replaceChildren(...runs.map(run => {
     const button = node("button", (run.passed ? "✓ " : "× ") + policies[run.policy] + " · " + run.seed);
     button.title = faults[run.fault] + " · " + run.id;
     button.setAttribute("aria-current", String(active === run.id));
-    button.onclick = () => guarded(async () => { show(run.id, await api("/api/runs/" + run.id)); await historyList(); });
+    button.onclick = () => guarded(async () => { await show(run.id, await api("/api/runs/" + run.id)); await historyList(); });
     return button;
   }));
   if (!runs.length) el("history").append(node("p", "No runs yet."));
@@ -77,7 +118,7 @@ el("config").onsubmit = event => {
   event.preventDefault();
   guarded(async () => {
     const run = await api("/api/runs", {seed: Number(el("seed").value), policy: el("policy").value, fault: el("fault").value});
-    show(run.id, run.trace);
+    await show(run.id, run.trace);
     await historyList();
   });
 };
@@ -95,14 +136,14 @@ el("compare").onclick = () => guarded(async () => {
     }
   }
   el("comparison").textContent = policies[policy] + (trace.metrics.passed ? " passed" : " failed") +
-    " with " + trace.metrics.writes + " committed write(s). " + difference;
+    " with " + trace.metrics.writes + " final receipt(s). " + difference;
   await historyList();
 });
 el("branch").onclick = () => guarded(async () => {
   const result = await api("/api/runs/" + active + "/compare-fault", {fault: el("alternate").value});
   const difference = step => step === null ? "none" : "step " + step;
   el("outcomes").textContent = (result.metrics.passed ? "Passed" : "Failed") +
-    " with " + result.metrics.writes + " committed writes. First state difference: " +
+    " with " + result.metrics.writes + " final receipts. First state difference: " +
     difference(result.first_state_difference) + ". First visible difference: " +
     difference(result.first_observation_difference) + ".";
 });

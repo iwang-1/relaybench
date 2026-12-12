@@ -4,12 +4,13 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from .engine import compare_fault, execute, replay
+from .interruptions import interruptions
 from .model import local_policy
 
 ASSETS = Path(__file__).with_name("static")
 FILES = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"),
          "/style.css": ("style.css", "text/css")}
-RUN = re.compile(r"/api/runs/([0-9a-f]{32})(/replay|/compare-fault)?")
+RUN = re.compile(r"/api/runs/([0-9a-f]{32})(/replay|/compare-fault|/interruptions)?")
 
 
 def server(port, store, model=None):
@@ -66,6 +67,10 @@ def server(port, store, model=None):
                 if match and match[2]:
                     trace = store.read(match[1])
                     if trace:
+                        if match[2] == "/interruptions":
+                            if data:
+                                raise ValueError("expected empty object")
+                            return self.reply(200, interruptions(trace))
                         if match[2] == "/compare-fault":
                             if set(data) != {"fault"}:
                                 raise ValueError("expected fault")
