@@ -22,4 +22,6 @@ jobs:
           diff -u docs/baseline-results.json "$RUNNER_TEMP/baseline-results.json"
           python -m relaybench extended > "$RUNNER_TEMP/extended-results.json"
           diff -u docs/extended-results.json "$RUNNER_TEMP/extended-results.json"
+          python docs/chart.py > "$RUNNER_TEMP/results.svg"
+          diff -u docs/results.svg "$RUNNER_TEMP/results.svg"
       - run: node --check relaybench/static/app.js

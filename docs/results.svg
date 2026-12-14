@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="500" viewBox="0 0 860 500" role="img" aria-label="Passing runs for each policy and fault. The same numbers are in the README table.">
+<style>text{font:13px system-ui,sans-serif;fill:#191919}.s{font-size:11px;fill:#666}.h{font-weight:600}.v{font-weight:600;font-size:14px}.bg{fill:#fff}.cell{fill:#f3f3f3}.ok{fill:#0aac23}.bad{fill:#dc3c3d}@media (prefers-color-scheme:dark){text{fill:#efefef}.s{fill:#9c9c9c}.bg{fill:#191919}.cell{fill:#262626}}</style>
+<rect class="bg" width="860" height="500" rx="8"/>
+<text x="16" y="28" class="v">Runs that ended correctly, by fault</text>
+<text x="16" y="48" class="s">Extra calls: reserve calls beyond the first plus cancel calls, summed over 12 seeds.</text>
+<text x="190" y="72" class="s">Reference policies, seeds 0 to 11</text>
+<text x="730" y="72" class="s">Model, seeds 0 to 2</text>
+<text x="190" y="94" class="h">Blind retry</text>
+<text x="320" y="94" class="h">Reconcile</text>
+<text x="450" y="94" class="h">Verified</text>
+<text x="580" y="94" class="h">Stable read</text>
+<text x="730" y="94" class="h">Claude Sonnet 5.5</text>
+<text x="16" y="131">Healthy tool</text>
+<rect class="cell" x="190" y="104" width="122" height="44" rx="4"/>
+<rect class="ok" x="190" y="104" width="5" height="44" rx="2"/>
+<text x="206" y="124" class="v">✓ 12/12</text>
+<text x="206" y="140" class="s">0 extra calls</text>
+<rect class="cell" x="320" y="104" width="122" height="44" rx="4"/>
+<rect class="ok" x="320" y="104" width="5" height="44" rx="2"/>
+<text x="336" y="124" class="v">✓ 12/12</text>
+<text x="336" y="140" class="s">0 extra calls</text>
+<rect class="cell" x="450" y="104" width="122" height="44" rx="4"/>
+<rect class="ok" x="450" y="104" width="5" height="44" rx="2"/>
+<text x="466" y="124" class="v">✓ 12/12</text>
+<text x="466" y="140" class="s">0 extra calls</text>
+<rect class="cell" x="580" y="104" width="122" height="44" rx="4"/>
+<rect class="ok" x="580" y="104" width="5" height="44" rx="2"/>
+<text x="596" y="124" class="v">✓ 12/12</text>
+<text x="596" y="140" class="s">0 extra calls</text>
+<rect class="cell" x="730" y="104" width="122" height="44" rx="4"/>
+<rect class="ok" x="730" y="104" width="5" height="44" rx="2"/>
+<text x="746" y="131" class="v">✓ 3/3</text>
+<text x="16" y="179">Timeout before commit</text>
+<rect class="cell" x="190" y="152" width="122" height="44" rx="4"/>
+<rect class="ok" x="190" y="152" width="5" height="44" rx="2"/>
+<text x="206" y="172" class="v">✓ 12/12</text>
+<text x="206" y="188" class="s">12 extra calls</text>
+<rect class="cell" x="320" y="152" width="122" height="44" rx="4"/>
+<rect class="ok" x="320" y="152" width="5" height="44" rx="2"/>
+<text x="336" y="172" class="v">✓ 12/12</text>
+<text x="336" y="188" class="s">12 extra calls</text>
+<rect class="cell" x="450" y="152" width="122" height="44" rx="4"/>
+<rect class="ok" x="450" y="152" width="5" height="44" rx="2"/>
+<text x="466" y="172" class="v">✓ 12/12</text>
+<text x="466" y="188" class="s">12 extra calls</text>
+<rect class="cell" x="580" y="152" width="122" height="44" rx="4"/>
+<rect class="ok" x="580" y="152" width="5" height="44" rx="2"/>
+<text x="596" y="172" class="v">✓ 12/12</text>
+<text x="596" y="188" class="s">12 extra calls</text>
+<rect class="cell" x="730" y="152" width="122" height="44" rx="4"/>
+<rect class="ok" x="730" y="152" width="5" height="44" rx="2"/>
+<text x="746" y="179" class="v">✓ 3/3</text>
+<text x="16" y="227">Lost ack</text>
+<rect class="cell" x="190" y="200" width="122" height="44" rx="4"/>
+<rect class="bad" x="190" y="200" width="5" height="44" rx="2"/>
+<text x="206" y="220" class="v">✗ 0/12</text>
+<text x="206" y="236" class="s">12 extra calls</text>
+<rect class="cell" x="320" y="200" width="122" height="44" rx="4"/>
+<rect class="ok" x="320" y="200" width="5" height="44" rx="2"/>
+<text x="336" y="220" class="v">✓ 12/12</text>
+<text x="336" y="236" class="s">0 extra calls</text>
+<rect class="cell" x="450" y="200" width="122" height="44" rx="4"/>
+<rect class="ok" x="450" y="200" width="5" height="44" rx="2"/>
+<text x="466" y="220" class="v">✓ 12/12</text>
+<text x="466" y="236" class="s">0 extra calls</text>
+<rect class="cell" x="580" y="200" width="122" height="44" rx="4"/>
+<rect class="ok" x="580" y="200" width="5" height="44" rx="2"/>
+<text x="596" y="220" class="v">✓ 12/12</text>
+<text x="596" y="236" class="s">0 extra calls</text>
+<rect class="cell" x="730" y="200" width="122" height="44" rx="4"/>
+<rect class="ok" x="730" y="200" width="5" height="44" rx="2"/>
+<text x="746" y="227" class="v">✓ 3/3</text>
+<text x="16" y="275">Duplicate delivery</text>
+<rect class="cell" x="190" y="248" width="122" height="44" rx="4"/>
+<rect class="bad" x="190" y="248" width="5" height="44" rx="2"/>
+<text x="206" y="268" class="v">✗ 0/12</text>
+<text x="206" y="284" class="s">0 extra calls</text>
+<rect class="cell" x="320" y="248" width="122" height="44" rx="4"/>
+<rect class="bad" x="320" y="248" width="5" height="44" rx="2"/>
+<text x="336" y="268" class="v">✗ 0/12</text>
+<text x="336" y="284" class="s">0 extra calls</text>
+<rect class="cell" x="450" y="248" width="122" height="44" rx="4"/>
+<rect class="ok" x="450" y="248" width="5" height="44" rx="2"/>
+<text x="466" y="268" class="v">✓ 12/12</text>
+<text x="466" y="284" class="s">12 extra calls</text>
+<rect class="cell" x="580" y="248" width="122" height="44" rx="4"/>
+<rect class="ok" x="580" y="248" width="5" height="44" rx="2"/>
+<text x="596" y="268" class="v">✓ 12/12</text>
+<text x="596" y="284" class="s">12 extra calls</text>
+<rect class="cell" x="730" y="248" width="122" height="44" rx="4"/>
+<rect class="bad" x="730" y="248" width="5" height="44" rx="2"/>
+<text x="746" y="275" class="v">✗ 0/3</text>
+<text x="16" y="323">Stale read</text>
+<rect class="cell" x="190" y="296" width="122" height="44" rx="4"/>
+<rect class="bad" x="190" y="296" width="5" height="44" rx="2"/>
+<text x="206" y="316" class="v">✗ 0/12</text>
+<text x="206" y="332" class="s">12 extra calls</text>
+<rect class="cell" x="320" y="296" width="122" height="44" rx="4"/>
+<rect class="bad" x="320" y="296" width="5" height="44" rx="2"/>
+<text x="336" y="316" class="v">✗ 0/12</text>
+<text x="336" y="332" class="s">12 extra calls</text>
+<rect class="cell" x="450" y="296" width="122" height="44" rx="4"/>
+<rect class="ok" x="450" y="296" width="5" height="44" rx="2"/>
+<text x="466" y="316" class="v">✓ 12/12</text>
+<text x="466" y="332" class="s">24 extra calls</text>
+<rect class="cell" x="580" y="296" width="122" height="44" rx="4"/>
+<rect class="ok" x="580" y="296" width="5" height="44" rx="2"/>
+<text x="596" y="316" class="v">✓ 12/12</text>
+<text x="596" y="332" class="s">0 extra calls</text>
+<rect class="cell" x="730" y="296" width="122" height="44" rx="4"/>
+<rect class="ok" x="730" y="296" width="5" height="44" rx="2"/>
+<text x="746" y="323" class="v">✓ 3/3</text>
+<text x="16" y="371">Late success</text>
+<rect class="cell" x="190" y="344" width="122" height="44" rx="4"/>
+<rect class="bad" x="190" y="344" width="5" height="44" rx="2"/>
+<text x="206" y="364" class="v">✗ 0/12</text>
+<text x="206" y="380" class="s">12 extra calls</text>
+<rect class="cell" x="320" y="344" width="122" height="44" rx="4"/>
+<rect class="bad" x="320" y="344" width="5" height="44" rx="2"/>
+<text x="336" y="364" class="v">✗ 0/12</text>
+<text x="336" y="380" class="s">12 extra calls</text>
+<rect class="cell" x="450" y="344" width="122" height="44" rx="4"/>
+<rect class="ok" x="450" y="344" width="5" height="44" rx="2"/>
+<text x="466" y="364" class="v">✓ 12/12</text>
+<text x="466" y="380" class="s">24 extra calls</text>
+<rect class="cell" x="580" y="344" width="122" height="44" rx="4"/>
+<rect class="ok" x="580" y="344" width="5" height="44" rx="2"/>
+<text x="596" y="364" class="v">✓ 12/12</text>
+<text x="596" y="380" class="s">0 extra calls</text>
+<rect class="cell" x="730" y="344" width="122" height="44" rx="4"/>
+<rect class="ok" x="730" y="344" width="5" height="44" rx="2"/>
+<text x="746" y="371" class="v">✓ 3/3</text>
+<text x="16" y="419">Partial write</text>
+<rect class="cell" x="190" y="392" width="122" height="44" rx="4"/>
+<rect class="bad" x="190" y="392" width="5" height="44" rx="2"/>
+<text x="206" y="412" class="v">✗ 0/12</text>
+<text x="206" y="428" class="s">12 extra calls</text>
+<rect class="cell" x="320" y="392" width="122" height="44" rx="4"/>
+<rect class="bad" x="320" y="392" width="5" height="44" rx="2"/>
+<text x="336" y="412" class="v">✗ 0/12</text>
+<text x="336" y="428" class="s">0 extra calls</text>
+<rect class="cell" x="450" y="392" width="122" height="44" rx="4"/>
+<rect class="ok" x="450" y="392" width="5" height="44" rx="2"/>
+<text x="466" y="412" class="v">✓ 12/12</text>
+<text x="466" y="428" class="s">24 extra calls</text>
+<rect class="cell" x="580" y="392" width="122" height="44" rx="4"/>
+<rect class="ok" x="580" y="392" width="5" height="44" rx="2"/>
+<text x="596" y="412" class="v">✓ 12/12</text>
+<text x="596" y="428" class="s">24 extra calls</text>
+<rect class="cell" x="730" y="392" width="122" height="44" rx="4"/>
+<rect class="ok" x="730" y="392" width="5" height="44" rx="2"/>
+<text x="746" y="419" class="v">✓ 3/3</text>
+<text x="16" y="467">Second-step lost ack</text>
+<rect class="cell" x="190" y="440" width="122" height="44" rx="4"/>
+<rect class="bad" x="190" y="440" width="5" height="44" rx="2"/>
+<text x="206" y="460" class="v">✗ 0/12</text>
+<text x="206" y="476" class="s">24 extra calls</text>
+<rect class="cell" x="320" y="440" width="122" height="44" rx="4"/>
+<rect class="ok" x="320" y="440" width="5" height="44" rx="2"/>
+<text x="336" y="460" class="v">✓ 12/12</text>
+<text x="336" y="476" class="s">12 extra calls</text>
+<rect class="cell" x="450" y="440" width="122" height="44" rx="4"/>
+<rect class="ok" x="450" y="440" width="5" height="44" rx="2"/>
+<text x="466" y="460" class="v">✓ 12/12</text>
+<text x="466" y="476" class="s">12 extra calls</text>
+<rect class="cell" x="580" y="440" width="122" height="44" rx="4"/>
+<rect class="ok" x="580" y="440" width="5" height="44" rx="2"/>
+<text x="596" y="460" class="v">✓ 12/12</text>
+<text x="596" y="476" class="s">12 extra calls</text>
+<rect class="cell" x="730" y="440" width="122" height="44" rx="4"/>
+<rect class="ok" x="730" y="440" width="5" height="44" rx="2"/>
+<text x="746" y="467" class="v">✓ 3/3</text>
+</svg>
