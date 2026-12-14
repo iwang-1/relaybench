@@ -27,7 +27,14 @@ def server(port, store, model=None):
             self.end_headers()
             self.wfile.write(body)
 
+        def local_host(self):
+            # A DNS name rebound to loopback still sends its own Host, so this guards reads too.
+            port = self.server.server_port
+            return self.headers.get("Host") in {f"127.0.0.1:{port}", f"localhost:{port}"}
+
         def do_GET(self):
+            if not self.local_host():
+                return self.reply(403, {"error": "local origin required"})
             if self.path in FILES:
                 file, mime = FILES[self.path]
                 return self.reply(200, (ASSETS / file).read_bytes(), mime)
@@ -43,9 +50,7 @@ def server(port, store, model=None):
             self.reply(404, {"error": "not found"})
 
         def do_POST(self):
-            port = self.server.server_port
-            hosts = {f"127.0.0.1:{port}", f"localhost:{port}"}
-            if self.headers.get("Host") not in hosts or self.headers.get("Origin") not in (
+            if not self.local_host() or self.headers.get("Origin") not in (
                     None, "http://" + self.headers.get("Host", "")):
                 return self.reply(403, {"error": "local origin required"})
             if self.headers.get_content_type() != "application/json":

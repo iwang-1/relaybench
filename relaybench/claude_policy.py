@@ -20,24 +20,30 @@ def claude_bin():
     if found:
         return found
     root = Path.home() / "Library/Application Support/Claude/claude-code"
-    found = root.glob("*/*/claude.app/Contents/MacOS/claude")
+    found = list(root.glob("*/*/claude.app/Contents/MacOS/claude"))
+    if not found:
+        raise RuntimeError("claude CLI not found; set CLAUDE_BIN")
     return str(max(found, key=lambda p: [int(x) for x in p.parents[4].name.split(".") if x.isdigit()]))
 
 
 def ask(model, system, user):
     # An empty directory and no tools or settings, so nothing on this machine reaches the model.
     with tempfile.TemporaryDirectory() as empty:
-        done = subprocess.run(
-            [claude_bin(), "-p", "--model", model, "--tools", "", "--strict-mcp-config", "--setting-sources", "",
-             "--disable-slash-commands", "--no-session-persistence", "--system-prompt", system,
-             "--output-format", "json"], input=user, capture_output=True, text=True, cwd=empty, timeout=300)
+        try:
+            done = subprocess.run(
+                [claude_bin(), "-p", "--model", model, "--tools", "", "--strict-mcp-config", "--setting-sources", "",
+                 "--disable-slash-commands", "--no-session-persistence", "--system-prompt", system,
+                 "--output-format", "json"], input=user, capture_output=True, text=True, cwd=empty, timeout=300)
+        except (OSError, subprocess.SubprocessError, UnicodeError) as exc:
+            raise RuntimeError(f"model call failed: {exc}") from exc
     try:
         data = json.loads(done.stdout)
-    except json.JSONDecodeError:
+        result, failed = data.get("result"), data.get("is_error")
+    except (ValueError, AttributeError, RecursionError):
         raise RuntimeError("model call failed: " + (done.stderr[-300:] or done.stdout[-300:]))
-    if data.get("is_error"):
-        raise RuntimeError("model call failed: " + str(data.get("result")))
-    return data["result"]
+    if failed or not isinstance(result, str):
+        raise RuntimeError("model call failed: " + str(result))
+    return result
 
 
 def parse(text):
@@ -46,7 +52,7 @@ def parse(text):
         text = text.split("\n", 1)[-1].rsplit("```", 1)[0]
     try:
         return json.loads(text)
-    except ValueError:
+    except (ValueError, RecursionError):
         return {"invalid_model_output": text[:200]}
 
 

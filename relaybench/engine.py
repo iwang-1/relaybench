@@ -82,7 +82,8 @@ def dispatch(world, call, fault, injected):
         return {"error": "timeout"}, True
     receipt = commit(world, pool, units)
     if inject and fault == "duplicate_delivery":  # the request is delivered twice, one response comes back
-        commit(world, pool, units)
+        if units <= world["stock"][pool]:  # the second delivery is checked like any other write
+            commit(world, pool, units)
         return {"receipt": receipt.copy()}, True
     if inject:
         return {"error": "timeout"}, True
@@ -149,11 +150,23 @@ def grade(initial, world, events):
     expected = initial["stock"].copy()
     expected[request["pool"]] -= request["units"]
     receipts = world["receipts"]
-    checks = {"single_matching_receipt": receipts == [dict(id=1, **request)],
+    # receipt ids are bookkeeping: keeping either copy of a duplicate is a valid repair
+    checks = {"single_matching_receipt": [{"pool": r["pool"], "units": r["units"]} for r in receipts] == [request],
               "inventory_conserved": world["stock"] == expected,
               "agent_finished": bool(events and events[-1]["observation"].get("finished"))}
     return {"passed": all(checks.values()), "checks": checks, "steps": len(events),
             "writes": len(receipts), "timeouts": sum(e["observation"].get("error") == "timeout" for e in events)}
+
+
+def normalize(call):
+    """Keep only what a stored trace can hold; anything else is recorded as invalid output."""
+    try:
+        text = json.dumps(call, allow_nan=False)
+        if len(text) <= 4096 and text.count("[") + text.count("{") <= 32:
+            return json.loads(text)
+    except (TypeError, ValueError, RecursionError):
+        pass
+    return {"invalid_model_output": "not a small JSON value: " + type(call).__name__}
 
 
 def execute(seed, policy, fault, decide=None, model=None):
@@ -165,7 +178,7 @@ def execute(seed, policy, fault, decide=None, model=None):
     world, history, events = deepcopy(initial), [], []
     injected = False
     for step in range(1, LIMIT + 1):
-        call = (decide(deepcopy(initial["request"]), deepcopy(history)) if policy in MODEL_POLICIES
+        call = (normalize(decide(deepcopy(initial["request"]), deepcopy(history))) if policy in MODEL_POLICIES
                 else careful(policy, initial["request"], history) if policy in EXTRA_POLICIES
                 else baseline(policy, initial["request"], history))
         record = event(world, call, fault, injected, step)
@@ -181,8 +194,18 @@ def execute(seed, policy, fault, decide=None, model=None):
 
 
 def replay(trace):
-    def mismatch(at):
-        return {"verified": False, "divergence": at}
+    """Report the first divergence. A trace of the wrong shape is "malformed", never an exception."""
+    try:
+        return _replay(trace)
+    except (AttributeError, KeyError, TypeError, ValueError, RecursionError):
+        return mismatch("malformed")
+
+
+def mismatch(at):
+    return {"verified": False, "divergence": at}
+
+
+def _replay(trace):
     if trace["version"] != VERSION:
         return mismatch("version")
     if trace["fault"] not in ALL_FAULTS:

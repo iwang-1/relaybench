@@ -40,7 +40,7 @@ The CLI reads one or more saved study files with a `runs` array containing `trac
 
 ## Boundaries and persistence
 
-Policies can request only inspect, reserve, cancel and finish. Each run gets private in-memory state and ten action slots. Invalid actions consume a slot. The local model receives JSON data and can never select a network destination or execute code through a tool. Only the optional adapter contacts a fixed loopback model endpoint. The Python policy interface is for trusted in-process adapters.
+Policies can request only inspect, reserve, cancel and finish. Each run gets private in-memory state and ten action slots. Invalid actions consume a slot. The local model receives JSON data and can never select a network destination or execute code through a tool. Only the optional adapter contacts a fixed loopback model endpoint. The Python policy interface is for trusted in-process adapters. `relaybench score` runs an external program once per turn, unsandboxed, and records any output that is not a small JSON value as an invalid action. The evaluator ignores receipt ids: one receipt with the requested pool and units, and matching stock, passes.
 
 The loopback HTTP API commits a completed trace as one SQLite row. Concurrent calls use independent SQLite connections. A process crash before persistence discards the in-flight run. Repeating a create request starts a distinct experiment. Model transport or decoding failures return an HTTP error and produce no completed run. Stored runs have no automatic retention limit. This MVP targets a single-user workstation.
 

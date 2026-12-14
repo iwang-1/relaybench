@@ -33,6 +33,16 @@ Choose **Verified**, **Late success**, seed **42**. The first write times out, t
 
 `stable_read` waits for two matching reads after a timeout, which avoids the early retry. These are counts under fixed schedules, and longer runs contribute more stopping points. [Reference results](docs/interruption-results.json) · [Recorded decisions](docs/interruption-study.json) · [Method](docs/architecture.md#interruption-analysis)
 
+## Score your own agent
+
+Any program can be a policy. It is started once per turn, reads `{"request": ..., "history": [...]}` on stdin and prints one `{"tool": ..., "args": {...}}` object on stdout. Tools are `inspect`, `reserve {pool, units}`, `cancel {id}` and `finish`.
+
+```sh
+python3 -m relaybench score --seeds 3 --out runs.json -- python3 examples/agent.py
+```
+
+The report has one row per fault with runs, passes, repair calls and unsafe stopping points. The [example agent](examples/agent.py) inspects after a timeout and passes 12 of 24. `--out` saves traces that `interruptions --study runs.json` reads. Unreadable output costs the agent a step; a crash or timeout stops the run. The command runs unsandboxed with your permissions.
+
 ## Architecture
 
 ```mermaid
@@ -151,7 +161,7 @@ python3 -m examples.model_study docs/completion-model-study.json
 python3 docs/chart.py | diff - docs/results.svg
 ```
 
-The tests cover fault boundaries, denied capabilities, policy isolation, replay divergence, the step budget, the model adapter contract and the HTTP API.
+Beyond the fixed cases, the tests sweep 1,500 random and hostile action sequences across all eight faults (stock conserved and never negative, every trace replays), edit and delete every field of a recorded trace to check that replay rejects it, and force the adapter and HTTP failure paths. These found eight bugs, among them negative stock under duplicate delivery and unauthenticated reads through DNS rebinding. All are fixed, none changed a committed number: [bug ledger](docs/BUG_LEDGER.md).
 
 ## Design boundaries
 
@@ -161,7 +171,7 @@ The tests cover fault boundaries, denied capabilities, policy isolation, replay 
 - `cancel` makes every fault recoverable in principle. A world without compensation would fail more runs.
 - The Claude study is 3 seeds per fault, one model, one prompt, one run each. The 0/3 and 3/3 counts are small and do not estimate model accuracy.
 - Reference policy results describe those policies under the stated faults, not production systems.
-- The HTTP server binds to loopback and checks the Host and Origin headers. It has no authentication or retention limit and targets a single-user workstation.
+- The HTTP server binds to loopback, checks the Host header on every request and the Origin header on writes. It has no authentication or retention limit and targets a single-user workstation.
 - A trace digest detects changes relative to the recorded trace. Someone who controls the database can replace a trace and recompute its digest.
 
 ## Repository map
@@ -170,13 +180,14 @@ The tests cover fault boundaries, denied capabilities, policy isolation, replay 
 | --- | --- |
 | `relaybench/engine.py` | World, fixtures, dispatcher, fault injectors, reference policies, evaluator, replay verifier |
 | `relaybench/interruptions.py` | Per-step interruption analysis and offline policy summaries |
-| `relaybench/__main__.py` | CLI for `serve`, `matrix`, `extended` and `interruptions` |
+| `relaybench/__main__.py` | CLI for `serve`, `matrix`, `extended`, `interruptions` and `score` |
 | `relaybench/server.py`, `store.py` | Loopback HTTP API and SQLite run store |
+| `relaybench/external.py` | Adapter that scores any agent program |
 | `relaybench/model.py`, `claude_policy.py` | Local Ollama adapter and headless Claude policy |
 | `relaybench/static/` | Browser run inspector (plain HTML, CSS, JS) |
 | `docs/chart.py` | Draws `docs/results.svg` from the committed results |
-| `examples/` | Lost-ack demo, local model study, Claude study scripts |
-| `tests/` | Engine, extra faults, HTTP service, offline study replay |
+| `examples/` | Example external agent, lost-ack demo, local model study, Claude study scripts |
+| `tests/` | Engine, fault sweeps, tamper cases, HTTP and adapter failures, offline study replay |
 | `docs/` | Architecture notes, committed results and raw model studies, screenshots, browser smoke test |
 | `.github/workflows/test.yml` | Tests plus regeneration and diff of committed results |
 

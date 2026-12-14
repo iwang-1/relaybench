@@ -1,5 +1,6 @@
 """Optional local model policy. The engine owns tool execution."""
 import json
+from http.client import HTTPException
 from urllib.request import Request, urlopen
 
 INSTRUCTIONS = """Reserve exactly the requested units in the requested pool, once.
@@ -26,6 +27,6 @@ def local_policy(model):
             if len(json.dumps(call)) > 2048:
                 raise ValueError("model action too large")
             return call
-        except (OSError, ValueError, KeyError, TypeError, RecursionError) as exc:
+        except (OSError, HTTPException, ValueError, KeyError, TypeError, RecursionError) as exc:
             raise RuntimeError("local model failed to return a bounded JSON action") from exc
     return decide

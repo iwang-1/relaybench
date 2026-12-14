@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 from .engine import ALL_FAULTS, FAULTS, execute, replay
+from .external import score
 from .interruptions import reference_traces, summarize
 from .server import server
 from .store import Store
@@ -32,7 +33,24 @@ def main():
     inputs.add_argument("--seeds", type=int, default=12, help="reference seeds per policy and fault")
     inputs.add_argument("--study", type=Path, nargs="+",
                         help="offline study JSON files containing runs with traces")
+    scoring = commands.add_parser("score", help="score an external agent program")
+    scoring.add_argument("agent", nargs="+", metavar="CMD", help="command to run once per turn, after --")
+    scoring.add_argument("--seeds", type=int, default=3)
+    scoring.add_argument("--faults", nargs="+", choices=ALL_FAULTS, default=ALL_FAULTS)
+    scoring.add_argument("--timeout", type=float, default=60, help="seconds per turn")
+    scoring.add_argument("--out", type=Path, help="save traces, readable by interruptions --study")
     args = parser.parse_args()
+    if args.command == "score":
+        if not 1 <= args.seeds <= 10000:
+            parser.error("--seeds must be between 1 and 10000")
+        try:
+            rows, traces = score(args.agent, args.faults, args.seeds, args.timeout)
+            if args.out:
+                args.out.write_text(json.dumps({"runs": [{"trace": t} for t in traces]}), encoding="utf-8")
+        except (RuntimeError, OSError) as exc:
+            parser.exit(1, f"score failed: {exc}\n")
+        print(json.dumps(rows, indent=2))
+        return
     if args.command == "interruptions":
         if not 1 <= args.seeds <= 10000:
             parser.error("--seeds must be between 1 and 10000")
