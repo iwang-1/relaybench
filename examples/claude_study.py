@@ -10,11 +10,11 @@ SEEDS = (0, 1, 2)
 BUDGET = 180  # 6 faults x 3 seeds x at most 10 steps
 
 
-def run(model, out, faults=ALL_FAULTS[:6], budget=BUDGET):
+def run(model, out, faults=ALL_FAULTS[:6], budget=BUDGET, seeds=SEEDS):
     log, runs = [], []
     decide = claude_policy(model, budget, log)
     for fault in faults:
-        for seed in SEEDS:
+        for seed in seeds:
             start = len(log)
             trace = execute(seed, "claude", fault, decide, model)
             runs.append({"seed": seed, "fault": fault, "trace": trace, "raw_replies": log[start:]})
@@ -40,10 +40,12 @@ if __name__ == "__main__":
     ap.add_argument("out")
     ap.add_argument("--run", action="store_true")
     ap.add_argument("--extra", action="store_true", help="run only partial_write and second_lost_ack, budget 120")
+    ap.add_argument("--repeat", action="store_true", help="duplicate_delivery on seeds 3 to 11, budget 90")
     ap.add_argument("--model", default="claude-sonnet-5-5")
     a = ap.parse_args()
     if a.run:
-        run(a.model, a.out, *((MORE_FAULTS, 120) if a.extra else ()))
+        extra = {(True, False): (MORE_FAULTS, 120), (False, True): (("duplicate_delivery",), 90, range(3, 12))}
+        run(a.model, a.out, *extra.get((a.extra, a.repeat), ()))
     else:
         verify(json.load(open(a.out)))
         print("verified")

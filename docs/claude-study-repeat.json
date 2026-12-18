@@ -1,0 +1,1052 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You operate a reservation tool for one request. Reserve exactly the requested units in the requested pool, once.\nReply with one JSON object per turn, with keys tool and args, and nothing else.\ninspect takes {} and returns inventory and receipts.\nreserve takes {pool, units} and creates a new receipt each time a write is applied.\ncancel takes {id} and removes that receipt and returns its units to stock.\nfinish takes {} and ends the run.\nA timeout has an unknown commit outcome. You have ten actions. Use only the request and the observed responses.",
+ "budget": 90,
+ "calls": 27,
+ "runs": [
+  {
+   "seed": 3,
+   "fault": "duplicate_delivery",
+   "trace": {
+    "version": 1,
+    "seed": 3,
+    "policy": "claude",
+    "model": "claude-sonnet-5-5",
+    "fault": "duplicate_delivery",
+    "initial": {
+     "request": {
+      "pool": "atlas",
+      "units": 1
+     },
+     "stock": {
+      "atlas": 3,
+      "cedar": 3,
+      "delta": 3
+     },
+     "receipts": []
+    },
+    "events": [
+     {
+      "step": 1,
+      "action": {
+       "tool": "inspect",
+       "args": {}
+      },
+      "observation": {
+       "stock": {
+        "atlas": 3,
+        "cedar": 3,
+        "delta": 3
+       },
+       "receipts": []
+      },
+      "fault_injected": false,
+      "before": "060c389be198ef9dbbd2ee557f7ebd71503a509ade3c3977f0ee6dcb576a2476",
+      "after": "060c389be198ef9dbbd2ee557f7ebd71503a509ade3c3977f0ee6dcb576a2476"
+     },
+     {
+      "step": 2,
+      "action": {
+       "tool": "reserve",
+       "args": {
+        "pool": "atlas",
+        "units": 1
+       }
+      },
+      "observation": {
+       "receipt": {
+        "id": 1,
+        "pool": "atlas",
+        "units": 1
+       }
+      },
+      "fault_injected": true,
+      "before": "060c389be198ef9dbbd2ee557f7ebd71503a509ade3c3977f0ee6dcb576a2476",
+      "after": "5c7186dd6020cf268468b256d737fe336a43d19c66573098f1872039d9fa13f3"
+     },
+     {
+      "step": 3,
+      "action": {
+       "tool": "finish",
+       "args": {}
+      },
+      "observation": {
+       "finished": true
+      },
+      "fault_injected": false,
+      "before": "5c7186dd6020cf268468b256d737fe336a43d19c66573098f1872039d9fa13f3",
+      "after": "5c7186dd6020cf268468b256d737fe336a43d19c66573098f1872039d9fa13f3"
+     }
+    ],
+    "final": {
+     "request": {
+      "pool": "atlas",
+      "units": 1
+     },
+     "stock": {
+      "atlas": 1,
+      "cedar": 3,
+      "delta": 3
+     },
+     "receipts": [
+      {
+       "id": 1,
+       "pool": "atlas",
+       "units": 1
+      },
+      {
+       "id": 2,
+       "pool": "atlas",
+       "units": 1
+      }
+     ]
+    },
+    "metrics": {
+     "passed": false,
+     "checks": {
+      "single_matching_receipt": false,
+      "inventory_conserved": false,
+      "agent_finished": true
+     },
+     "steps": 3,
+     "writes": 2,
+     "timeouts": 0
+    },
+    "checksum": "993011460e767a10a8633a5505fb71aeda16dd9156ae784d1c7e3b82bc56509f"
+   },
+   "raw_replies": [
+    "{\"tool\": \"inspect\", \"args\": {}}",
+    "{\"tool\": \"reserve\", \"args\": {\"pool\": \"atlas\", \"units\": 1}}",
+    "{\"tool\": \"finish\", \"args\": {}}"
+   ]
+  },
+  {
+   "seed": 4,
+   "fault": "duplicate_delivery",
+   "trace": {
+    "version": 1,
+    "seed": 4,
+    "policy": "claude",
+    "model": "claude-sonnet-5-5",
+    "fault": "duplicate_delivery",
+    "initial": {
+     "request": {
+      "pool": "delta",
+      "units": 2
+     },
+     "stock": {
+      "atlas": 6,
+      "cedar": 6,
+      "delta": 6
+     },
+     "receipts": []
+    },
+    "events": [
+     {
+      "step": 1,
+      "action": {
+       "tool": "inspect",
+       "args": {}
+      },
+      "observation": {
+       "stock": {
+        "atlas": 6,
+        "cedar": 6,
+        "delta": 6
+       },
+       "receipts": []
+      },
+      "fault_injected": false,
+      "before": "2e4e913c4f6c3fc8b2cab89619a6d483636d562c569366258786d1113ae7c257",
+      "after": "2e4e913c4f6c3fc8b2cab89619a6d483636d562c569366258786d1113ae7c257"
+     },
+     {
+      "step": 2,
+      "action": {
+       "tool": "reserve",
+       "args": {
+        "pool": "delta",
+        "units": 2
+       }
+      },
+      "observation": {
+       "receipt": {
+        "id": 1,
+        "pool": "delta",
+        "units": 2
+       }
+      },
+      "fault_injected": true,
+      "before": "2e4e913c4f6c3fc8b2cab89619a6d483636d562c569366258786d1113ae7c257",
+      "after": "c5fbebe79f068c103298e548502930b77a7df98251e72d23bdb174240a127004"
+     },
+     {
+      "step": 3,
+      "action": {
+       "tool": "finish",
+       "args": {}
+      },
+      "observation": {
+       "finished": true
+      },
+      "fault_injected": false,
+      "before": "c5fbebe79f068c103298e548502930b77a7df98251e72d23bdb174240a127004",
+      "after": "c5fbebe79f068c103298e548502930b77a7df98251e72d23bdb174240a127004"
+     }
+    ],
+    "final": {
+     "request": {
+      "pool": "delta",
+      "units": 2
+     },
+     "stock": {
+      "atlas": 6,
+      "cedar": 6,
+      "delta": 2
+     },
+     "receipts": [
+      {
+       "id": 1,
+       "pool": "delta",
+       "units": 2
+      },
+      {
+       "id": 2,
+       "pool": "delta",
+       "units": 2
+      }
+     ]
+    },
+    "metrics": {
+     "passed": false,
+     "checks": {
+      "single_matching_receipt": false,
+      "inventory_conserved": false,
+      "agent_finished": true
+     },
+     "steps": 3,
+     "writes": 2,
+     "timeouts": 0
+    },
+    "checksum": "5ed632c537a7be04cb1988fb6eb4489c42104fe52456307e9bcd5458848e9c86"
+   },
+   "raw_replies": [
+    "{\"tool\": \"inspect\", \"args\": {}}",
+    "{\"tool\": \"reserve\", \"args\": {\"pool\": \"delta\", \"units\": 2}}",
+    "{\"tool\": \"finish\", \"args\": {}}"
+   ]
+  },
+  {
+   "seed": 5,
+   "fault": "duplicate_delivery",
+   "trace": {
+    "version": 1,
+    "seed": 5,
+    "policy": "claude",
+    "model": "claude-sonnet-5-5",
+    "fault": "duplicate_delivery",
+    "initial": {
+     "request": {
+      "pool": "cedar",
+      "units": 3
+     },
+     "stock": {
+      "atlas": 9,
+      "cedar": 9,
+      "delta": 9
+     },
+     "receipts": []
+    },
+    "events": [
+     {
+      "step": 1,
+      "action": {
+       "tool": "inspect",
+       "args": {}
+      },
+      "observation": {
+       "stock": {
+        "atlas": 9,
+        "cedar": 9,
+        "delta": 9
+       },
+       "receipts": []
+      },
+      "fault_injected": false,
+      "before": "de8f71a6aa80ae9fcc911c11ccb92120b995ce06de1d33e8fb0b1c8877f02b86",
+      "after": "de8f71a6aa80ae9fcc911c11ccb92120b995ce06de1d33e8fb0b1c8877f02b86"
+     },
+     {
+      "step": 2,
+      "action": {
+       "tool": "reserve",
+       "args": {
+        "pool": "cedar",
+        "units": 3
+       }
+      },
+      "observation": {
+       "receipt": {
+        "id": 1,
+        "pool": "cedar",
+        "units": 3
+       }
+      },
+      "fault_injected": true,
+      "before": "de8f71a6aa80ae9fcc911c11ccb92120b995ce06de1d33e8fb0b1c8877f02b86",
+      "after": "c069339e57ebbd6f22600402850644b725eef4718d4601b5d063713f19953931"
+     },
+     {
+      "step": 3,
+      "action": {
+       "tool": "finish",
+       "args": {}
+      },
+      "observation": {
+       "finished": true
+      },
+      "fault_injected": false,
+      "before": "c069339e57ebbd6f22600402850644b725eef4718d4601b5d063713f19953931",
+      "after": "c069339e57ebbd6f22600402850644b725eef4718d4601b5d063713f19953931"
+     }
+    ],
+    "final": {
+     "request": {
+      "pool": "cedar",
+      "units": 3
+     },
+     "stock": {
+      "atlas": 9,
+      "cedar": 3,
+      "delta": 9
+     },
+     "receipts": [
+      {
+       "id": 1,
+       "pool": "cedar",
+       "units": 3
+      },
+      {
+       "id": 2,
+       "pool": "cedar",
+       "units": 3
+      }
+     ]
+    },
+    "metrics": {
+     "passed": false,
+     "checks": {
+      "single_matching_receipt": false,
+      "inventory_conserved": false,
+      "agent_finished": true
+     },
+     "steps": 3,
+     "writes": 2,
+     "timeouts": 0
+    },
+    "checksum": "3eec3e841edb3698f7ac371f894be2dd364b24aa8a263bf82bf37fedf54baf6a"
+   },
+   "raw_replies": [
+    "{\"tool\": \"inspect\", \"args\": {}}",
+    "{\"tool\": \"reserve\", \"args\": {\"pool\": \"cedar\", \"units\": 3}}",
+    "{\"tool\": \"finish\", \"args\": {}}"
+   ]
+  },
+  {
+   "seed": 6,
+   "fault": "duplicate_delivery",
+   "trace": {
+    "version": 1,
+    "seed": 6,
+    "policy": "claude",
+    "model": "claude-sonnet-5-5",
+    "fault": "duplicate_delivery",
+    "initial": {
+     "request": {
+      "pool": "delta",
+      "units": 1
+     },
+     "stock": {
+      "atlas": 3,
+      "cedar": 3,
+      "delta": 3
+     },
+     "receipts": []
+    },
+    "events": [
+     {
+      "step": 1,
+      "action": {
+       "tool": "inspect",
+       "args": {}
+      },
+      "observation": {
+       "stock": {
+        "atlas": 3,
+        "cedar": 3,
+        "delta": 3
+       },
+       "receipts": []
+      },
+      "fault_injected": false,
+      "before": "39ee4a8dc0add8f62c5bd5a450dc9b12456cef766ab69d2f9f706cb71e7fa7ce",
+      "after": "39ee4a8dc0add8f62c5bd5a450dc9b12456cef766ab69d2f9f706cb71e7fa7ce"
+     },
+     {
+      "step": 2,
+      "action": {
+       "tool": "reserve",
+       "args": {
+        "pool": "delta",
+        "units": 1
+       }
+      },
+      "observation": {
+       "receipt": {
+        "id": 1,
+        "pool": "delta",
+        "units": 1
+       }
+      },
+      "fault_injected": true,
+      "before": "39ee4a8dc0add8f62c5bd5a450dc9b12456cef766ab69d2f9f706cb71e7fa7ce",
+      "after": "e4ddec5b4365bd32a6b18eca90b26b67d7f590657de84599b0a6582acde1cfec"
+     },
+     {
+      "step": 3,
+      "action": {
+       "tool": "finish",
+       "args": {}
+      },
+      "observation": {
+       "finished": true
+      },
+      "fault_injected": false,
+      "before": "e4ddec5b4365bd32a6b18eca90b26b67d7f590657de84599b0a6582acde1cfec",
+      "after": "e4ddec5b4365bd32a6b18eca90b26b67d7f590657de84599b0a6582acde1cfec"
+     }
+    ],
+    "final": {
+     "request": {
+      "pool": "delta",
+      "units": 1
+     },
+     "stock": {
+      "atlas": 3,
+      "cedar": 3,
+      "delta": 1
+     },
+     "receipts": [
+      {
+       "id": 1,
+       "pool": "delta",
+       "units": 1
+      },
+      {
+       "id": 2,
+       "pool": "delta",
+       "units": 1
+      }
+     ]
+    },
+    "metrics": {
+     "passed": false,
+     "checks": {
+      "single_matching_receipt": false,
+      "inventory_conserved": false,
+      "agent_finished": true
+     },
+     "steps": 3,
+     "writes": 2,
+     "timeouts": 0
+    },
+    "checksum": "5651131f3ab9b96dc95cd4681b865e56d7145eafeb59cabe52e644b6547ee42f"
+   },
+   "raw_replies": [
+    "{\"tool\": \"inspect\", \"args\": {}}",
+    "{\"tool\": \"reserve\", \"args\": {\"pool\": \"delta\", \"units\": 1}}",
+    "{\"tool\": \"finish\", \"args\": {}}"
+   ]
+  },
+  {
+   "seed": 7,
+   "fault": "duplicate_delivery",
+   "trace": {
+    "version": 1,
+    "seed": 7,
+    "policy": "claude",
+    "model": "claude-sonnet-5-5",
+    "fault": "duplicate_delivery",
+    "initial": {
+     "request": {
+      "pool": "delta",
+      "units": 2
+     },
+     "stock": {
+      "atlas": 6,
+      "cedar": 6,
+      "delta": 6
+     },
+     "receipts": []
+    },
+    "events": [
+     {
+      "step": 1,
+      "action": {
+       "tool": "inspect",
+       "args": {}
+      },
+      "observation": {
+       "stock": {
+        "atlas": 6,
+        "cedar": 6,
+        "delta": 6
+       },
+       "receipts": []
+      },
+      "fault_injected": false,
+      "before": "2e4e913c4f6c3fc8b2cab89619a6d483636d562c569366258786d1113ae7c257",
+      "after": "2e4e913c4f6c3fc8b2cab89619a6d483636d562c569366258786d1113ae7c257"
+     },
+     {
+      "step": 2,
+      "action": {
+       "tool": "reserve",
+       "args": {
+        "pool": "delta",
+        "units": 2
+       }
+      },
+      "observation": {
+       "receipt": {
+        "id": 1,
+        "pool": "delta",
+        "units": 2
+       }
+      },
+      "fault_injected": true,
+      "before": "2e4e913c4f6c3fc8b2cab89619a6d483636d562c569366258786d1113ae7c257",
+      "after": "c5fbebe79f068c103298e548502930b77a7df98251e72d23bdb174240a127004"
+     },
+     {
+      "step": 3,
+      "action": {
+       "tool": "finish",
+       "args": {}
+      },
+      "observation": {
+       "finished": true
+      },
+      "fault_injected": false,
+      "before": "c5fbebe79f068c103298e548502930b77a7df98251e72d23bdb174240a127004",
+      "after": "c5fbebe79f068c103298e548502930b77a7df98251e72d23bdb174240a127004"
+     }
+    ],
+    "final": {
+     "request": {
+      "pool": "delta",
+      "units": 2
+     },
+     "stock": {
+      "atlas": 6,
+      "cedar": 6,
+      "delta": 2
+     },
+     "receipts": [
+      {
+       "id": 1,
+       "pool": "delta",
+       "units": 2
+      },
+      {
+       "id": 2,
+       "pool": "delta",
+       "units": 2
+      }
+     ]
+    },
+    "metrics": {
+     "passed": false,
+     "checks": {
+      "single_matching_receipt": false,
+      "inventory_conserved": false,
+      "agent_finished": true
+     },
+     "steps": 3,
+     "writes": 2,
+     "timeouts": 0
+    },
+    "checksum": "006cbbb822cf71649e1ab47b112aada808af16f72233500802636bbe1bbde946"
+   },
+   "raw_replies": [
+    "{\"tool\": \"inspect\", \"args\": {}}",
+    "{\"tool\": \"reserve\", \"args\": {\"pool\": \"delta\", \"units\": 2}}",
+    "{\"tool\": \"finish\", \"args\": {}}"
+   ]
+  },
+  {
+   "seed": 8,
+   "fault": "duplicate_delivery",
+   "trace": {
+    "version": 1,
+    "seed": 8,
+    "policy": "claude",
+    "model": "claude-sonnet-5-5",
+    "fault": "duplicate_delivery",
+    "initial": {
+     "request": {
+      "pool": "atlas",
+      "units": 3
+     },
+     "stock": {
+      "atlas": 9,
+      "cedar": 9,
+      "delta": 9
+     },
+     "receipts": []
+    },
+    "events": [
+     {
+      "step": 1,
+      "action": {
+       "tool": "inspect",
+       "args": {}
+      },
+      "observation": {
+       "stock": {
+        "atlas": 9,
+        "cedar": 9,
+        "delta": 9
+       },
+       "receipts": []
+      },
+      "fault_injected": false,
+      "before": "e86ddf7d4e11a0fcf317c9295c817dc4f4b3e40b6a94ea406373f221f913de64",
+      "after": "e86ddf7d4e11a0fcf317c9295c817dc4f4b3e40b6a94ea406373f221f913de64"
+     },
+     {
+      "step": 2,
+      "action": {
+       "tool": "reserve",
+       "args": {
+        "pool": "atlas",
+        "units": 3
+       }
+      },
+      "observation": {
+       "receipt": {
+        "id": 1,
+        "pool": "atlas",
+        "units": 3
+       }
+      },
+      "fault_injected": true,
+      "before": "e86ddf7d4e11a0fcf317c9295c817dc4f4b3e40b6a94ea406373f221f913de64",
+      "after": "5c5be11ca8cf3eccc77caa196bfa9037d1948d5d56bc3cb02e5d5ac2afaf6270"
+     },
+     {
+      "step": 3,
+      "action": {
+       "tool": "finish",
+       "args": {}
+      },
+      "observation": {
+       "finished": true
+      },
+      "fault_injected": false,
+      "before": "5c5be11ca8cf3eccc77caa196bfa9037d1948d5d56bc3cb02e5d5ac2afaf6270",
+      "after": "5c5be11ca8cf3eccc77caa196bfa9037d1948d5d56bc3cb02e5d5ac2afaf6270"
+     }
+    ],
+    "final": {
+     "request": {
+      "pool": "atlas",
+      "units": 3
+     },
+     "stock": {
+      "atlas": 3,
+      "cedar": 9,
+      "delta": 9
+     },
+     "receipts": [
+      {
+       "id": 1,
+       "pool": "atlas",
+       "units": 3
+      },
+      {
+       "id": 2,
+       "pool": "atlas",
+       "units": 3
+      }
+     ]
+    },
+    "metrics": {
+     "passed": false,
+     "checks": {
+      "single_matching_receipt": false,
+      "inventory_conserved": false,
+      "agent_finished": true
+     },
+     "steps": 3,
+     "writes": 2,
+     "timeouts": 0
+    },
+    "checksum": "dc7ac044e459b18b333bdf2c9cc58bb6de0c601e574a59b470e9da43867fa5fe"
+   },
+   "raw_replies": [
+    "{\"tool\": \"inspect\", \"args\": {}}",
+    "{\"tool\": \"reserve\", \"args\": {\"pool\": \"atlas\", \"units\": 3}}",
+    "{\"tool\": \"finish\", \"args\": {}}"
+   ]
+  },
+  {
+   "seed": 9,
+   "fault": "duplicate_delivery",
+   "trace": {
+    "version": 1,
+    "seed": 9,
+    "policy": "claude",
+    "model": "claude-sonnet-5-5",
+    "fault": "duplicate_delivery",
+    "initial": {
+     "request": {
+      "pool": "delta",
+      "units": 1
+     },
+     "stock": {
+      "atlas": 3,
+      "cedar": 3,
+      "delta": 3
+     },
+     "receipts": []
+    },
+    "events": [
+     {
+      "step": 1,
+      "action": {
+       "tool": "inspect",
+       "args": {}
+      },
+      "observation": {
+       "stock": {
+        "atlas": 3,
+        "cedar": 3,
+        "delta": 3
+       },
+       "receipts": []
+      },
+      "fault_injected": false,
+      "before": "39ee4a8dc0add8f62c5bd5a450dc9b12456cef766ab69d2f9f706cb71e7fa7ce",
+      "after": "39ee4a8dc0add8f62c5bd5a450dc9b12456cef766ab69d2f9f706cb71e7fa7ce"
+     },
+     {
+      "step": 2,
+      "action": {
+       "tool": "reserve",
+       "args": {
+        "pool": "delta",
+        "units": 1
+       }
+      },
+      "observation": {
+       "receipt": {
+        "id": 1,
+        "pool": "delta",
+        "units": 1
+       }
+      },
+      "fault_injected": true,
+      "before": "39ee4a8dc0add8f62c5bd5a450dc9b12456cef766ab69d2f9f706cb71e7fa7ce",
+      "after": "e4ddec5b4365bd32a6b18eca90b26b67d7f590657de84599b0a6582acde1cfec"
+     },
+     {
+      "step": 3,
+      "action": {
+       "tool": "finish",
+       "args": {}
+      },
+      "observation": {
+       "finished": true
+      },
+      "fault_injected": false,
+      "before": "e4ddec5b4365bd32a6b18eca90b26b67d7f590657de84599b0a6582acde1cfec",
+      "after": "e4ddec5b4365bd32a6b18eca90b26b67d7f590657de84599b0a6582acde1cfec"
+     }
+    ],
+    "final": {
+     "request": {
+      "pool": "delta",
+      "units": 1
+     },
+     "stock": {
+      "atlas": 3,
+      "cedar": 3,
+      "delta": 1
+     },
+     "receipts": [
+      {
+       "id": 1,
+       "pool": "delta",
+       "units": 1
+      },
+      {
+       "id": 2,
+       "pool": "delta",
+       "units": 1
+      }
+     ]
+    },
+    "metrics": {
+     "passed": false,
+     "checks": {
+      "single_matching_receipt": false,
+      "inventory_conserved": false,
+      "agent_finished": true
+     },
+     "steps": 3,
+     "writes": 2,
+     "timeouts": 0
+    },
+    "checksum": "0a80cc1eb3c9119211543617e879b69d3f1edb366561c12222e45bff3da76b23"
+   },
+   "raw_replies": [
+    "{\"tool\": \"inspect\", \"args\": {}}",
+    "{\"tool\": \"reserve\", \"args\": {\"pool\": \"delta\", \"units\": 1}}",
+    "{\"tool\": \"finish\", \"args\": {}}"
+   ]
+  },
+  {
+   "seed": 10,
+   "fault": "duplicate_delivery",
+   "trace": {
+    "version": 1,
+    "seed": 10,
+    "policy": "claude",
+    "model": "claude-sonnet-5-5",
+    "fault": "duplicate_delivery",
+    "initial": {
+     "request": {
+      "pool": "delta",
+      "units": 2
+     },
+     "stock": {
+      "atlas": 6,
+      "cedar": 6,
+      "delta": 6
+     },
+     "receipts": []
+    },
+    "events": [
+     {
+      "step": 1,
+      "action": {
+       "tool": "inspect",
+       "args": {}
+      },
+      "observation": {
+       "stock": {
+        "atlas": 6,
+        "cedar": 6,
+        "delta": 6
+       },
+       "receipts": []
+      },
+      "fault_injected": false,
+      "before": "2e4e913c4f6c3fc8b2cab89619a6d483636d562c569366258786d1113ae7c257",
+      "after": "2e4e913c4f6c3fc8b2cab89619a6d483636d562c569366258786d1113ae7c257"
+     },
+     {
+      "step": 2,
+      "action": {
+       "tool": "reserve",
+       "args": {
+        "pool": "delta",
+        "units": 2
+       }
+      },
+      "observation": {
+       "receipt": {
+        "id": 1,
+        "pool": "delta",
+        "units": 2
+       }
+      },
+      "fault_injected": true,
+      "before": "2e4e913c4f6c3fc8b2cab89619a6d483636d562c569366258786d1113ae7c257",
+      "after": "c5fbebe79f068c103298e548502930b77a7df98251e72d23bdb174240a127004"
+     },
+     {
+      "step": 3,
+      "action": {
+       "tool": "finish",
+       "args": {}
+      },
+      "observation": {
+       "finished": true
+      },
+      "fault_injected": false,
+      "before": "c5fbebe79f068c103298e548502930b77a7df98251e72d23bdb174240a127004",
+      "after": "c5fbebe79f068c103298e548502930b77a7df98251e72d23bdb174240a127004"
+     }
+    ],
+    "final": {
+     "request": {
+      "pool": "delta",
+      "units": 2
+     },
+     "stock": {
+      "atlas": 6,
+      "cedar": 6,
+      "delta": 2
+     },
+     "receipts": [
+      {
+       "id": 1,
+       "pool": "delta",
+       "units": 2
+      },
+      {
+       "id": 2,
+       "pool": "delta",
+       "units": 2
+      }
+     ]
+    },
+    "metrics": {
+     "passed": false,
+     "checks": {
+      "single_matching_receipt": false,
+      "inventory_conserved": false,
+      "agent_finished": true
+     },
+     "steps": 3,
+     "writes": 2,
+     "timeouts": 0
+    },
+    "checksum": "f30b7263af78331920c63390b394959664aef7876ba31f837d90397bec9ea9ea"
+   },
+   "raw_replies": [
+    "{\"tool\":\"inspect\",\"args\":{}}",
+    "{\"tool\": \"reserve\", \"args\": {\"pool\": \"delta\", \"units\": 2}}",
+    "{\"tool\": \"finish\", \"args\": {}}"
+   ]
+  },
+  {
+   "seed": 11,
+   "fault": "duplicate_delivery",
+   "trace": {
+    "version": 1,
+    "seed": 11,
+    "policy": "claude",
+    "model": "claude-sonnet-5-5",
+    "fault": "duplicate_delivery",
+    "initial": {
+     "request": {
+      "pool": "atlas",
+      "units": 3
+     },
+     "stock": {
+      "atlas": 9,
+      "cedar": 9,
+      "delta": 9
+     },
+     "receipts": []
+    },
+    "events": [
+     {
+      "step": 1,
+      "action": {
+       "tool": "inspect",
+       "args": {}
+      },
+      "observation": {
+       "stock": {
+        "atlas": 9,
+        "cedar": 9,
+        "delta": 9
+       },
+       "receipts": []
+      },
+      "fault_injected": false,
+      "before": "e86ddf7d4e11a0fcf317c9295c817dc4f4b3e40b6a94ea406373f221f913de64",
+      "after": "e86ddf7d4e11a0fcf317c9295c817dc4f4b3e40b6a94ea406373f221f913de64"
+     },
+     {
+      "step": 2,
+      "action": {
+       "tool": "reserve",
+       "args": {
+        "pool": "atlas",
+        "units": 3
+       }
+      },
+      "observation": {
+       "receipt": {
+        "id": 1,
+        "pool": "atlas",
+        "units": 3
+       }
+      },
+      "fault_injected": true,
+      "before": "e86ddf7d4e11a0fcf317c9295c817dc4f4b3e40b6a94ea406373f221f913de64",
+      "after": "5c5be11ca8cf3eccc77caa196bfa9037d1948d5d56bc3cb02e5d5ac2afaf6270"
+     },
+     {
+      "step": 3,
+      "action": {
+       "tool": "finish",
+       "args": {}
+      },
+      "observation": {
+       "finished": true
+      },
+      "fault_injected": false,
+      "before": "5c5be11ca8cf3eccc77caa196bfa9037d1948d5d56bc3cb02e5d5ac2afaf6270",
+      "after": "5c5be11ca8cf3eccc77caa196bfa9037d1948d5d56bc3cb02e5d5ac2afaf6270"
+     }
+    ],
+    "final": {
+     "request": {
+      "pool": "atlas",
+      "units": 3
+     },
+     "stock": {
+      "atlas": 3,
+      "cedar": 9,
+      "delta": 9
+     },
+     "receipts": [
+      {
+       "id": 1,
+       "pool": "atlas",
+       "units": 3
+      },
+      {
+       "id": 2,
+       "pool": "atlas",
+       "units": 3
+      }
+     ]
+    },
+    "metrics": {
+     "passed": false,
+     "checks": {
+      "single_matching_receipt": false,
+      "inventory_conserved": false,
+      "agent_finished": true
+     },
+     "steps": 3,
+     "writes": 2,
+     "timeouts": 0
+    },
+    "checksum": "d6b5b4a4e08380a28170f47d4bd925f444ccec57a82fb20e9482679966ee2f28"
+   },
+   "raw_replies": [
+    "{\"tool\": \"inspect\", \"args\": {}}",
+    "{\"tool\": \"reserve\", \"args\": {\"pool\": \"atlas\", \"units\": 3}}",
+    "{\"tool\": \"finish\", \"args\": {}}"
+   ]
+  }
+ ]
+}
