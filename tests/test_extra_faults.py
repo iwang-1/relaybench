@@ -51,3 +51,31 @@ class MoreFaultTests(unittest.TestCase):
         trace = execute(4, "verified", "lost_ack")
         for fault in MORE_FAULTS:
             self.assertIn("metrics", compare_fault(trace, fault))
+
+
+class KeyedPolicyTests(unittest.TestCase):
+    def test_key_makes_every_fault_but_partial_write_safe(self):
+        for fault in ALL_FAULTS:
+            traces = [execute(seed, "keyed", fault) for seed in range(12)]
+            with self.subTest(fault=fault):
+                self.assertEqual(sum(t["metrics"]["passed"] for t in traces), 0 if fault == "partial_write" else 12)
+                self.assertTrue(all(replay(t)["verified"] for t in traces))
+                self.assertTrue(all("inspect" not in [e["action"]["tool"] for e in t["events"]] for t in traces))
+                self.assertTrue(all(len(t["final"]["receipts"]) <= 1 for t in traces))
+
+    def test_repeated_key_writes_nothing_and_cancel_frees_it(self):
+        from relaybench.engine import action, fixture
+        request = fixture(1)["request"]
+        calls = iter([action("reserve", **request, key="k"), action("reserve", **request, key="k"),
+                      action("cancel", id=1), action("reserve", **request, key="k"), action("finish")])
+        trace = execute(1, "external", "none", lambda *_: next(calls))
+        seen = [e["observation"] for e in trace["events"]]
+        self.assertEqual(seen[0], seen[1])
+        self.assertEqual(trace["final"]["receipts"], [dict(id=1, **request)])
+        self.assertTrue(trace["metrics"]["passed"])
+
+    def test_key_must_be_a_short_string(self):
+        from relaybench.engine import action, fixture
+        for bad in (1, None, "", "x" * 33, ["k"]):
+            trace = execute(1, "external", "none", lambda *_: action("reserve", **fixture(1)["request"], key=bad))
+            self.assertEqual(trace["events"][0]["observation"], {"error": "invalid_arguments"})

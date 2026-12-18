@@ -12,7 +12,7 @@ EXTRA_FAULTS = ("duplicate_delivery", "stale_read", "late_success")
 # partial_write commits a receipt one unit short; second_lost_ack fails the first write cleanly, then loses the second ack.
 MORE_FAULTS = ("partial_write", "second_lost_ack")
 ALL_FAULTS = FAULTS + EXTRA_FAULTS + MORE_FAULTS
-EXTRA_POLICIES = ("verified", "stable_read")
+EXTRA_POLICIES = ("verified", "stable_read", "keyed")
 MODEL_POLICIES = ("ollama", "external", "claude")
 
 
@@ -55,13 +55,19 @@ def dispatch(world, call, fault, injected):
         if type(args["id"]) is not int or not found:
             return {"error": "not_found"}, False
         world["receipts"].remove(found[0])
+        if "keys" in world:  # a cancelled receipt frees its key
+            world["keys"] = {k: v for k, v in world["keys"].items() if v != args["id"]}
         world["stock"][found[0]["pool"]] += found[0]["units"]
         return {"cancelled": found[0]["id"]}, False
-    if name != "reserve" or set(args) != {"pool", "units"}:
+    if name != "reserve" or set(args) not in ({"pool", "units"}, {"pool", "units", "key"}):
         return {"error": "capability_denied"}, False
-    pool, units = args["pool"], args["units"]
+    pool, units, key = args["pool"], args["units"], args.get("key")
     if not isinstance(pool, str) or pool not in world["stock"] or type(units) is not int or not 1 <= units <= 9:
         return {"error": "invalid_arguments"}, False
+    if "key" in args and (not isinstance(key, str) or not 1 <= len(key) <= 32):
+        return {"error": "invalid_arguments"}, False
+    if held(world, key):  # a repeated key returns the first receipt and writes nothing
+        return {"receipt": held(world, key).copy()}, False
     if units > world["stock"][pool]:
         return {"error": "insufficient_stock"}, False
     inject = fault != "none" and not injected
@@ -73,21 +79,34 @@ def dispatch(world, call, fault, injected):
     if inject and fault == "before_commit":
         return {"error": "timeout"}, True
     if inject and fault == "late_success":  # times out now, commits two calls later
-        world.setdefault("pending", []).append({"left": 2, "pool": pool, "units": units})
+        world.setdefault("pending", []).append({"left": 2, "pool": pool, "units": units, **({"key": key} if key else {})})
         return {"error": "timeout"}, True
     if inject and fault == "stale_read":
         world["stale"] = {"stock": world["stock"].copy(), "receipts": deepcopy(world["receipts"])}
     if inject and fault == "partial_write":  # the write lands with units - 1, then the ack is lost
-        commit(world, pool, units - 1)
+        keyed_commit(world, pool, units - 1, key)
         return {"error": "timeout"}, True
-    receipt = commit(world, pool, units)
+    receipt = keyed_commit(world, pool, units, key)
     if inject and fault == "duplicate_delivery":  # the request is delivered twice, one response comes back
-        if units <= world["stock"][pool]:  # the second delivery is checked like any other write
+        if not key and units <= world["stock"][pool]:  # a key makes the second delivery a no-op  # the second delivery is checked like any other write
             commit(world, pool, units)
         return {"receipt": receipt.copy()}, True
     if inject:
         return {"error": "timeout"}, True
     return {"receipt": receipt.copy()}, False
+
+
+def held(world, key):
+    """The live receipt an idempotency key already produced, if any."""
+    wanted = world.get("keys", {}).get(key)
+    return next((r for r in world["receipts"] if r["id"] == wanted), None) if key else None
+
+
+def keyed_commit(world, pool, units, key):
+    receipt = commit(world, pool, units)
+    if key:
+        world.setdefault("keys", {})[key] = receipt["id"]
+    return receipt
 
 
 def commit(world, pool, units):
@@ -103,8 +122,8 @@ def mature(world):
         write["left"] -= 1
         if write["left"] == 0:
             world["pending"].remove(write)
-            if write["units"] <= world["stock"][write["pool"]]:
-                commit(world, write["pool"], write["units"])
+            if write["units"] <= world["stock"][write["pool"]] and not held(world, write.get("key")):
+                keyed_commit(world, write["pool"], write["units"], write.get("key"))
 
 
 def baseline(policy, request, history):
@@ -119,7 +138,11 @@ def baseline(policy, request, history):
 
 
 def careful(policy, request, history):
-    """verified: check the ledger after every write and cancel extras. stable_read: also distrust one read."""
+    """verified: check the ledger after every write and cancel extras. stable_read: also distrust one read.
+    keyed: never inspect; retry the same idempotency key until a receipt comes back."""
+    if policy == "keyed":
+        done = history and "receipt" in history[-1]["observation"]
+        return action("finish") if done else action("reserve", **request, key="request-1")
     if not history:
         return action("inspect")
     seen = [h["observation"] for h in history]

@@ -6,8 +6,8 @@ const node = (tag, text, cls) => {
   if (cls) item.className = cls;
   return item;
 };
-const policies = {reconcile: "Reconcile on timeout", blind_retry: "Blind retry", verified: "Verified", stable_read: "Stable read", ollama: "Local model"};
-const pairs = {reconcile: "blind_retry", blind_retry: "reconcile", verified: "stable_read", stable_read: "verified"};
+const policies = {reconcile: "Reconcile on timeout", blind_retry: "Blind retry", verified: "Verified", stable_read: "Stable read", keyed: "Idempotency key", ollama: "Local model"};
+const pairs = {reconcile: "blind_retry", blind_retry: "reconcile", verified: "stable_read", stable_read: "verified", keyed: "blind_retry"};
 const faults = {lost_ack: "Lost acknowledgment", before_commit: "Timeout before commit", none: "No fault",
   duplicate_delivery: "Duplicate delivery", stale_read: "Stale read", late_success: "Late success",
   partial_write: "Partial write", second_lost_ack: "Second-step lost acknowledgment"};

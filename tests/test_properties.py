@@ -17,7 +17,8 @@ def random_agent(rng):
         roll = rng.random()
         if roll < 0.35:
             pool = rng.choice([request["pool"], "atlas", "cedar", "delta"])
-            return action("reserve", pool=pool, units=rng.choice([request["units"], 1, 9]))
+            key = {"key": rng.choice("ab")} if rng.random() < 0.5 else {}
+            return action("reserve", pool=pool, units=rng.choice([request["units"], 1, 9]), **key)
         if roll < 0.55:
             return action("cancel", id=rng.randint(1, 4))
         if roll < 0.75:

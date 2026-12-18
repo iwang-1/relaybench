@@ -73,7 +73,7 @@ def summarize(traces):
 
 
 def reference_traces(seeds):
-    for policy in ("blind_retry", "reconcile", "verified", "stable_read"):
+    for policy in ("blind_retry", "reconcile", "verified", "stable_read", "keyed"):
         for fault in ALL_FAULTS:
             for seed in range(seeds):
                 yield execute(seed, policy, fault)

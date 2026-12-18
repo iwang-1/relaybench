@@ -63,7 +63,7 @@ class InterruptionTests(unittest.TestCase):
         recorded = [r["trace"] for name in studies
                     for r in json.loads((DOCS / name).read_text())["runs"]]
         for traces, expected, cuts, exposed in [
-            (reference_traces(12), "interruption-results.json", 2028, 48),
+            (reference_traces(12), "interruption-results.json", 2304, 48),
             (recorded, "interruption-study.json", 134, 6),
         ]:
             rows = summarize(traces)

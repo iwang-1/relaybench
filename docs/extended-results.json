@@ -382,5 +382,101 @@
     "cancel_calls": 0,
     "extra_reserve_calls": 12,
     "repair_calls": 12
+  },
+  {
+    "policy": "keyed",
+    "fault": "none",
+    "runs": 12,
+    "passed": 12,
+    "verified": 12,
+    "steps": 24,
+    "reserve_calls": 12,
+    "cancel_calls": 0,
+    "extra_reserve_calls": 0,
+    "repair_calls": 0
+  },
+  {
+    "policy": "keyed",
+    "fault": "before_commit",
+    "runs": 12,
+    "passed": 12,
+    "verified": 12,
+    "steps": 36,
+    "reserve_calls": 24,
+    "cancel_calls": 0,
+    "extra_reserve_calls": 12,
+    "repair_calls": 12
+  },
+  {
+    "policy": "keyed",
+    "fault": "lost_ack",
+    "runs": 12,
+    "passed": 12,
+    "verified": 12,
+    "steps": 36,
+    "reserve_calls": 24,
+    "cancel_calls": 0,
+    "extra_reserve_calls": 12,
+    "repair_calls": 12
+  },
+  {
+    "policy": "keyed",
+    "fault": "duplicate_delivery",
+    "runs": 12,
+    "passed": 12,
+    "verified": 12,
+    "steps": 24,
+    "reserve_calls": 12,
+    "cancel_calls": 0,
+    "extra_reserve_calls": 0,
+    "repair_calls": 0
+  },
+  {
+    "policy": "keyed",
+    "fault": "stale_read",
+    "runs": 12,
+    "passed": 12,
+    "verified": 12,
+    "steps": 36,
+    "reserve_calls": 24,
+    "cancel_calls": 0,
+    "extra_reserve_calls": 12,
+    "repair_calls": 12
+  },
+  {
+    "policy": "keyed",
+    "fault": "late_success",
+    "runs": 12,
+    "passed": 12,
+    "verified": 12,
+    "steps": 36,
+    "reserve_calls": 24,
+    "cancel_calls": 0,
+    "extra_reserve_calls": 12,
+    "repair_calls": 12
+  },
+  {
+    "policy": "keyed",
+    "fault": "partial_write",
+    "runs": 12,
+    "passed": 0,
+    "verified": 12,
+    "steps": 36,
+    "reserve_calls": 24,
+    "cancel_calls": 0,
+    "extra_reserve_calls": 12,
+    "repair_calls": 12
+  },
+  {
+    "policy": "keyed",
+    "fault": "second_lost_ack",
+    "runs": 12,
+    "passed": 12,
+    "verified": 12,
+    "steps": 48,
+    "reserve_calls": 36,
+    "cancel_calls": 0,
+    "extra_reserve_calls": 24,
+    "repair_calls": 24
   }
 ]

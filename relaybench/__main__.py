@@ -62,7 +62,7 @@ def main():
         return
     if args.command == "extended":
         results = []
-        for policy in ("blind_retry", "reconcile", "verified", "stable_read"):
+        for policy in ("blind_retry", "reconcile", "verified", "stable_read", "keyed"):
             for fault in ALL_FAULTS:
                 traces = [execute(seed, policy, fault) for seed in range(12)]
                 calls = lambda tool: sum(e["action"]["tool"] == tool for t in traces for e in t["events"])
